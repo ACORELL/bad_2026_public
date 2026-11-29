@@ -10,11 +10,13 @@
 <style>
   :root { --ink: #1f1f1f; --muted: #6b6b6b; --line: #e4dfd3; --bg: #f6f4ef; --card: #fff; --green: #2f7d54; }
   * { box-sizing: border-box; }
+  html { overflow-y: scroll; overflow-anchor: none; }   /* rullepanelet står der altid, så siden ikke hopper sidelæns mellem korte og lange faner; browseren må ikke selv flytte rulningen ved faneskift */
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, "Segoe UI", Arial, sans-serif; }
   main { max-width: 1180px; margin: 0 auto; padding: 48px 28px 64px; }
-  h1 { font-size: 30px; letter-spacing: -.4px; margin: 0 0 10px; }
+  h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.6px; margin: 0 0 12px; }
   .lead { font-size: 17px; color: var(--muted); margin: 0 0 32px; }
-  h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.2px; color: var(--ink); margin: 0 0 14px; }
+  .raekke > .kort:first-child h2 { font-size: 17px; margin-bottom: 8px; }
   .kort { background: var(--card); border-radius: 14px; padding: 22px 24px; box-shadow: 0 2px 14px rgba(0,0,0,.06); margin-bottom: 20px; }
   ul { margin: 0; padding-left: 20px; }
   li + li { margin-top: 6px; }
@@ -29,13 +31,29 @@
   .punkter button:hover { background: var(--bg); }
   .punkter button[aria-selected="true"] { background: var(--bg); border-left-color: var(--green); }
   .punkter b { display: block; font-weight: 700; }
+  .punkter .gruppe { font-weight: 700; padding: 14px 14px 4px; }
+  .punkter .gruppe:first-child { padding-top: 4px; }
+  .punkter .intro button { font-weight: 700; }
+  .punkter .sidst { margin-top: 10px; }
+  .panel b.ik { display: block; font-size: 16px; margin: 20px 0 2px; }
+  .panel h4 + b.ik { margin-top: 0; }
+  .indkob { table-layout: fixed; }   /* samme kolonnebredder i alle tabeller, så de står under hinanden */
+  .indkob th:nth-child(1) { width: 8%; } .indkob th:nth-child(2) { width: 23%; } .indkob th:nth-child(4) { width: 15%; } .indkob th:nth-child(5) { width: 7%; }
+  .indkob th:nth-last-child(-n+2), .indkob td:nth-last-child(-n+2) { width: 96px; white-space: nowrap; }
+  .indkob td.bh { font-weight: 700; color: var(--green); }
+  .punkter .under button { padding: 7px 14px 7px 26px; font-size: 14.5px; }
+  .punkter .under i { display: none; font-style: normal; color: var(--muted); }
   .punkter span { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   .panel svg { display: block; width: 100%; height: auto; }
   .legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
   .legende li { display: flex; align-items: center; gap: 6px; }
   .panel .legende svg, #print-tegning .legende svg { display: block; flex: none; width: 26px; height: 18px; max-height: none; overflow: visible; }
-  .panel h3 { font-size: 15px; margin: 0 0 8px; }
-  .panel h4 { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .panel h3 { font-size: 26px; line-height: 1.2; letter-spacing: -.3px; margin: 0 0 14px; }
+  .plan2d h3 { font-size: 17px; letter-spacing: 0; margin: 0 0 10px; }
+  .panel h4 { font-size: 19px; line-height: 1.25; color: var(--ink); margin: 32px 0 12px; padding-top: 22px; border-top: 2px solid var(--line); }
+  .panel h3 + h4 { margin-top: 0; padding-top: 0; border-top: 0; }
+  .panel b:has(+ ul.spec) { display: block; font-size: 16px; margin: 16px 0 6px; }           /* Opgaven, Stedet i dag, Tilbud */
+  .panel .to-lister b:has(+ ul.spec), .panel h4 + b:has(+ ul.spec) { margin-top: 0; }
   .spec { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
   .spec li + li { margin-top: 4px; }
   .tegninger { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
@@ -43,6 +61,12 @@
   .tre-d { padding: 8px; display: flex; }
   .tre-d-ramme { display: block; flex: 1; width: 100%; min-height: 380px; border: 0; border-radius: 9px; background: #f1efea; }
   .plan2d { padding: 14px 16px; }
+  @media (min-width: 861px) {   /* tegningsfeltet har samme størrelse på alle faner, så intet flytter sig, når man skifter */
+    .tegninger { height: 520px; grid-template-rows: minmax(0, 1fr); }
+    #plan2d:not(:fullscreen):not(.fuld-css) { display: flex; flex-direction: column; overflow-y: auto; }
+    #plan2d:not(:fullscreen):not(.fuld-css) > svg.plan { flex: 1 1 auto; min-height: 0; }
+    #plan2d > .legende, #plan2d > h3 { flex: none; }
+  }
   .tre-d { position: relative; }
   .hjoerne { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 6px; }
   .hjoerne button { height: 34px; font: inherit; font-size: 12.5px; padding: 0 12px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.10); cursor: pointer; }
@@ -65,6 +89,11 @@
   .drow { display: flex; gap: 20px; align-items: flex-start; }
   .drow + .drow { margin-top: 16px; }
   .detalje figure, .drow figure { margin: 0; min-width: 0; }
+  .fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
+  .fotos figure { margin: 0; }
+  .fotos a { display: block; }
+  .fotos img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+  .fotos figcaption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
   img.skud { display: block; width: 100%; height: auto; border-radius: 8px; }
   .detalje svg { display: block; width: 100%; height: auto; }
   .detalje figcaption, .drow figcaption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
@@ -90,14 +119,22 @@
     .punkter { display: flex; flex-wrap: wrap; gap: 6px; }
     .punkter button { width: auto; padding: 8px 14px; border-left: 0; border-bottom: 3px solid transparent; }
     .punkter button[aria-selected="true"] { border-bottom-color: var(--green); }
+    .punkter .gruppe { display: none; }
+    .punkter .under button { padding: 8px 12px; font-size: 14px; }
+    .punkter .under i { display: inline; }
     main { padding: 32px 16px 48px; }
-    h1 { font-size: 25px; }
+    h1 { font-size: 28px; }
+    .panel h3 { font-size: 22px; }
   }
   @media print {
     @page { size: A4; margin: 14mm; }
     body { background: #fff; font-size: 11pt; }
     main { max-width: none; padding: 0; }
     .lead { margin-bottom: 14px; }
+    h1 { font-size: 22pt; }
+    h2 { font-size: 15pt; }
+    .panel h3 { font-size: 18pt; }
+    .panel h4 { font-size: 13pt; margin-top: 7mm; padding-top: 4mm; }
     .raekke, .pdf { display: none; }
     body.kun-tegning main { display: none; }
     body.kun-tegning #print-tegning { display: block; }
@@ -111,6 +148,8 @@
     .kort { box-shadow: none; border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; margin-bottom: 12px; break-inside: avoid; }
     .to { grid-template-columns: 1fr 1fr; }
     .fag { break-before: page; border: 0; padding: 0; }
+    .fag.under { break-before: auto; break-inside: auto; margin-top: 8mm; padding-top: 5mm; border-top: 1px solid var(--line); }
+    .fotos { grid-template-columns: repeat(5, 1fr); break-inside: avoid; }
     .fag svg { break-inside: avoid; }
     .prod { min-width: 0; }
     .detalje figure { break-inside: avoid; }
@@ -123,114 +162,84 @@
 <body>
 <main>
   <h1>Renovering af badeværelse</h1>
-  <p class="lead">Oplæg til renovering af badeværelse, ca. 4,5 m², etageejendom i København K. Gulv og vægfliser bevares. Vi søger én entreprenør, der samler VVS, el, tømrer og fuger og fordeler det arbejde, der ligger imellem fagene. Løsning og produkter er et forslag, og entreprenørens erfaring og alternativer er velkomne. Vi regner med en besigtigelse, før der gives pris.</p>
+  <p class="lead">Oplæg til tilbud. Badeværelse på ca. 4,5 m² i etageejendom i København K.</p>
 
   <div class="raekke">
     <div class="kort">
-      <h2>Opgaven</h2>
-      <ul class="punkter" role="tablist">
-        <li><button role="tab" data-fag="vvs" aria-selected="true"><b>VVS</b></button></li>
-        <li><button role="tab" data-fag="tomrer"><b>Tømrer</b></button></li>
-        <li><button role="tab" data-fag="el"><b>El</b></button></li>
-        <li><button role="tab" data-fag="glas"><b>Glasvæg</b></button></li>
-        <li><button role="tab" data-fag="fuger"><b>Fuger</b></button></li>
+      <ul class="punkter" role="tablist" aria-label="Opgaven">
+        <li class="intro"><button role="tab" data-fag="intro" aria-selected="true">Introduktion</button></li>
+        <li class="gruppe">VVS</li>
+        <li class="under"><button role="tab" data-fag="vvs"><i>VVS · </i>Bad</button></li>
+        <li class="under"><button role="tab" data-fag="vvs" data-del="koekken"><i>VVS · </i>Køkken</button></li>
+        <li class="gruppe">Tømrer</li>
+        <li class="under"><button role="tab" data-fag="tomrer"><i>Tømrer · </i>Bad</button></li>
+        <li class="under"><button role="tab" data-fag="tomrer" data-del="koekken"><i>Tømrer · </i>Køkken</button></li>
+        <li class="under"><button role="tab" data-fag="tomrer" data-del="vinduer"><i>Tømrer · </i>Øvrige vinduer</button></li>
+        <li class="gruppe">El</li>
+        <li class="under"><button role="tab" data-fag="el"><i>El · </i>Bad</button></li>
+        <li class="under"><button role="tab" data-fag="el" data-del="tavle"><i>El · </i>Ny eltavle</button></li>
+        <li class="under"><button role="tab" data-fag="el" data-del="koekken"><i>El · </i>Køkken</button></li>
+        <li class="intro sidst"><button role="tab" data-fag="indkob">Indkøb</button></li>
       </ul>
       <div class="pdf pdf-alt"><button data-pdf="alt">Hele oplægget som PDF</button></div>
     </div>
     <div>
       <div class="tegninger">
-        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=6c6701ac" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
+        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=e24a8a48" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
         <div class="kort panel plan2d" id="plan2d"></div>
       </div>
       <div class="kort tavle panel" role="tabpanel" id="tavle"></div>
     </div>
   </div>
 
-  <div class="to">
-    <div class="kort">
-      <h2>Stedet i dag</h2>
-      <ul>
-        <li>Ejendom fra ca. 1930–50. Badet blev støbt i beton i starten af 1990'erne: gulv og vægge i ét. Fliserne er 15 × 15 cm og 5 mm tykke, med fuger på ca. 5 mm. Der er ingen reservefliser.</li>
-        <li>Vi ved ikke, om der er vandtætning bag fliserne. Fuger og skruehuller regnes derfor ikke som vandtætning.</li>
-        <li>Hængeloftet er vådrumsplade fra ca. 2013 med ca. 20 cm hulrum over. Der er skimmel over brusenichen i hjørnet mod skorstenen, formentlig overfladisk. Årsagen er ukendt; ovenboen har ført køkkeninstallationer over hulrummet.</li>
-        <li>Der er ingen rør i væggene ved brusenichen. Bruseren får i dag vand i en slange fra vasken, og toilettet har afløb i gulvet.</li>
-        <li>Vandet lukkes på ventiler, hvor det kommer ind i lejligheden. Varmen er fjernvarme: skal radiatoren af, lukkes opgangens streng centralt.</li>
-        <li>Elinstallationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under (lejligheden er i to plan) og er ældre: skruesikringer, to lysgrupper og fejlstrømsafbryder mærket HFI. Den udskiftes, se Ny eltavle under El. Lyset tændes på en 230 V-afbryder uden for døren, og der sidder en lampe over vasken.</li>
-        <li>Under badet ligger lejlighedens eget køkken. Bag væggen med vask og toilet ligger trappeopgangen.</li>
-        <li>På siden hedder nichen med bruseren brusenichen og nichen ved vinduet vinduesnichen.</li>
+  <template id="intro">
+      <p>Badeværelset renoveres. Gulv og vægfliser bevares. Vi søger én entreprenør, der samler VVS, el og tømrer. Løsning og produkter er et forslag, og alternativer er velkomne.</p>
+      <h4>Badeværelset</h4>
+      <ul class="spec">
+        <li><b>VVS</b> Gulvstående toilet med indbygningscisterne og douchesæde, opsatsvask med berøringsfrit armatur, brusearmatur med synlige rør, ny radiator og afspærring ved faldstammen. Glasvæg ved brusenichen og nye fuger.</li>
+        <li><b>Tømrer</b> Nyt hængeloft, rørkasse ved faldstammen, kasse langs væggen med bordplade og underskab, ny dør, tætningslister i vinduet og maling.</li>
+        <li><b>El</b> Otte spots med dæmpning, ventilator i loftet med kanal til ydervæggen, to spejle med lys, stikkontakter og styring i et DIN-kabinet uden for badet.</li>
       </ul>
-    </div>
-    <div class="kort">
-      <h2>Tilbud</h2>
-      <ul>
-        <li>Fast pris efter besigtigelse, opdelt på VVS, el, tømrer (med maling og montage af glasvæggen) og fuger. Den nye eltavle GT som egen post under el.</li>
-        <li>Særskilte poster, som bygherre kan vælge at tage selv: nedrivning, bortskaffelse og levering af produkterne i komponentlisterne (kolonnen Leveres af er et forslag).</li>
+      <h4>Uden for badet</h4>
+      <ul class="spec">
+        <li><b>Køkkenet</b> Rørkasse, nyt armatur og udtag til armaturet.</li>
+        <li><b>Øvrige vinduer</b> Nye tætningslister i lejlighedens øvrige 8 vinduer. Eventuelt en egentlig renovering af alle vinduerne.</li>
+        <li><b>Ny eltavle</b></li>
+      </ul>
+      <h4>Tilbud</h4>
+      <ul class="spec">
+        <li>Fast pris efter besigtigelse, opdelt på VVS (med glasvæg og fuger), el og tømrer (med maling). Den nye eltavle GT som egen post under el.</li>
+        <li>Egne poster, som kan vælges til eller fra: køkkenet (rørkasse, armatur og udtag, opdelt på tømrer, VVS og el) og tætningslister i de øvrige 8 vinduer.</li>
+        <li>Eventuelt, som særskilt tilbud: renovering af alle lejlighedens vinduer, udført efter de øvrige opgaver.</li>
+        <li>Pris i to varianter, se Indkøb: A, hvor bygherre leverer en del af produkterne, og B, hvor entreprenøren leverer alt.</li>
+        <li>Særskilte poster, som bygherre kan vælge at tage selv: nedrivning og bortskaffelse.</li>
         <li>To priser på gulvafløbet V11: renovering uden indgreb i gulvet, og udskiftning.</li>
-        <li>Tilvalg: udskiftning af knækkede fliser, pris pr. flise (antal ved besigtigelsen).</li>
+        <li>Tilvalg: udskiftning af knækkede fliser, pris pr. flise.</li>
         <li>Regningsarbejde med timepris: skimmel og andet, der først viser sig, når loftet er nede.</li>
-        <li>Tilbuddet nævner, hvem der har hver af de fælles ydelser nedenfor, og hvem der leder arbejdet.</li>
         <li>Forventet varighed i arbejdsdage, og forbehold.</li>
-        <li>Produkter markeret Afklares vælges i fællesskab før opstart. Mål er vejledende og kontrolleres på stedet.</li>
+        <li>Produkter markeret Afklares vælges i fællesskab før opstart. Mål er vejledende.</li>
       </ul>
-    </div>
-  </div>
-
-  <div class="to">
-    <div class="kort">
-      <h2>Fælles ydelser, som entreprenøren fordeler</h2>
-      <ul>
-        <li>Ledelse af arbejdet, rækkefølge, afdækning og rengøring.</li>
-        <li>Flisearbejde: vandtæt sokkel under T2 og T7, reparation efter det gamle toilet, radiatoren og vægventilatoren, lukning af hullet efter vægventilatoren, og arbejdet om gulvafløbet, hvis det skiftes.</li>
-        <li>Ventilationskanalen fra M1: montage, isolering, spjæld, rist og måling af luftmængden.</li>
-        <li>Lufttætning af loftet mod væggen og om alle gennemføringer.</li>
-        <li>Hul gennem betonvæggen til kablerne fra X2, og tætning af det.</li>
-        <li>Brandtætning, hvor arbejdet bryder en brandadskillelse, fx om faldstammen ved etagedækket. Afgøres ved besigtigelsen.</li>
-        <li>Bordpladen: bestilling, skabelon og huller.</li>
-        <li>Aftale med ejendommen om lukning af varmen. Bygherre indhenter tilladelsen.</li>
+  </template>
+    <template id="stedet">
+      <ul class="spec">
+        <li>Ejendom fra ca. 1930–50. Badet blev støbt i beton i starten af 1990'erne: gulv og vægge i ét. Fliserne er 15 × 15 cm og 5 mm tykke, med fuger på ca. 5 mm.</li>
+        <li>Hængeloftet er vådrumsplade fra ca. 2013 med ca. 20 cm hulrum over. Der er skimmel over brusenichen i hjørnet mod skorstenen, formentlig overfladisk.</li>
+        <li>Der er ingen rør i væggene ved brusenichen. Bruseren får i dag vand i en slange fra vasken, og toilettet har afløb i gulvet.</li>
+        <li>Vandet lukkes på ventiler, hvor det kommer ind i lejligheden. Varmen er fjernvarme: opgangens streng lukkes centralt.</li>
+        <li>Elinstallationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under (lejligheden er i to plan) og er ældre: skruesikringer, to lysgrupper og fejlstrømsafbryder mærket HFI. Den udskiftes, se El · Ny eltavle.</li>
+        <li>Rørkassen ved faldstammen står åben i dag: faldstamme i støbejern, to isolerede rør og et ældre galvaniseret rør. Over loftet løber det ældre rør et stykke langs væggen, før det går ind mod væggen og op.</li>
       </ul>
-    </div>
-    <div class="kort">
-      <h2>Rækkefølge (forslag)</h2>
-      <ol>
-        <li>Besigtigelse og opmåling. Valg af toilet og douchesæde, bordplade, glasvæg og plads til X2.</li>
-        <li>Afdækning og nedrivning. Loftet ned: fotos og gennemgang af hulrummet, før noget lukkes.</li>
-        <li>Rensning for skimmel, tørring og fugtmåling.</li>
-        <li>VVS: rør, afløb og cisterne. Kanal, spjæld og flange. El: kabler over loftet og X2.</li>
-        <li>Skelet til T2, T7 og loft.</li>
-        <li>Fælles gennemgang før lukning: tæthedsprøve, afprøvet lys og dæmpning, udligning, fotos.</li>
-        <li>Loft og kasser lukkes. Sokkel og flisereparationer. Maling.</li>
-        <li>T9 op, skabelon til T8. Imens: dør og el færdig.</li>
-        <li>T8, vask, armatur, toilet og radiator. Fuger langs gulvet. Glasvæg.</li>
-        <li>Øvrige fuger. Aflevering med fotos, målinger og datablade.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="to">
-    <div class="kort">
-      <h2>Afklares ved besigtigelsen</h2>
-      <ul>
-        <li>Om gulv og vægge har vandtætning, og hvordan gulvafløbet V11 ser ud.</li>
-        <li>Gulvets fald fra brusenichen til V11 (vandprøve).</li>
-        <li>Hvor toilettets afløbshul ligger, og cisternens mål: de afgør T7's bredde og dybde.</li>
-        <li>Gruppens sikring, tværsnit og belastning, og pladsen til X2.</li>
-        <li>Pladsen til den nye eltavle GT.</li>
-        <li>Afstande fra bruseren til spejle og stikkontakt.</li>
-        <li>Væggenes lod og pladsen til glasvæggens profil.</li>
-        <li>Om de gamle fuger er elastiske, og i hvilken stand.</li>
-        <li>Dørhullets mål og væggens tykkelse.</li>
-        <li>Hvor brandadskillelserne ligger.</li>
-      </ul>
-    </div>
-    <div class="kort">
-      <h2>Ikke med i dette oplæg</h2>
-      <ul>
-        <li><a href="koekken.html">Køkken: rørkasse og armatur</a></li>
-        <li><a href="vinduer.html">Tætningslister i lejlighedens øvrige vinduer</a></li>
-        <li>De to er særskilte opgaver med egne oplæg og egen pris.</li>
-      </ul>
-    </div>
-  </div>
+      <div class="fotos">
+        <figure><a href="billeder/bad/oversigt.jpg" target="_blank"><img src="billeder/bad/oversigt.jpg" alt="Badet i dag: toilet, vask og den åbne rørkasse"></a><figcaption>Badet i dag: toilet, vask og den åbne rørkasse</figcaption></figure>
+        <figure><a href="billeder/bad/roerkasse_top.jpg" target="_blank"><img src="billeder/bad/roerkasse_top.jpg" alt="Rørkassen foroven, med vægventilatoren til venstre"></a><figcaption>Rørkassen foroven, med vægventilatoren til venstre</figcaption></figure>
+        <figure><a href="billeder/bad/roerkasse_bund.jpg" target="_blank"><img src="billeder/bad/roerkasse_bund.jpg" alt="Rørkassen forneden: faldstamme, isolerede rør og det ældre rør"></a><figcaption>Rørkassen forneden: faldstamme, isolerede rør og det ældre rør</figcaption></figure>
+        <figure><a href="billeder/bad/roerkasse_gulv.jpg" target="_blank"><img src="billeder/bad/roerkasse_gulv.jpg" alt="Rørene ved gulvet"></a><figcaption>Rørene ved gulvet</figcaption></figure>
+        <figure><a href="billeder/bad/over_loft.jpg" target="_blank"><img src="billeder/bad/over_loft.jpg" alt="Set op i loftet: det ældre rør bukker af over loftet"></a><figcaption>Set op i loftet: det ældre rør bukker af over loftet</figcaption></figure>
+        <figure><a href="billeder/bad/toilet_roer.jpg" target="_blank"><img src="billeder/bad/toilet_roer.jpg" alt="Rørene langs væggen bag toilettet"></a><figcaption>Rørene langs væggen bag toilettet</figcaption></figure>
+        <figure><a href="billeder/bad/loft_niche.jpg" target="_blank"><img src="billeder/bad/loft_niche.jpg" alt="Loftet mod vinduesnichen"></a><figcaption>Loftet mod vinduesnichen</figcaption></figure>
+        <figure><a href="billeder/bad/brusenische.jpg" target="_blank"><img src="billeder/bad/brusenische.jpg" alt="Brusenichen"></a><figcaption>Brusenichen</figcaption></figure>
+      </div>
+  </template>
 
   <div id="print"></div>
 </main>
@@ -257,48 +266,62 @@ const DEFS = `<defs>
   <clipPath id="rumklip"><polygon points="71,0 210,0 210,7 312,7 312,95 265,95 265,141 210.4,147 210.4,161 26,161 26,142 0,139.6 -11.5,138.5 -11.5,29.5 0,28.4 21,26.5 21,29.6 71,29.6"/></clipPath>
   <marker id="pil" viewBox="0 0 4 4" refX="3.5" refY="2" markerWidth="4" markerHeight="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.5 L3.5 2 L0.5 3.5" fill="none" stroke="${KV}" stroke-width=".5"/></marker>
 </defs>`;
-// eksisterende inventar (tyndt gråt): vindue, faldstamme, dør, toilet, vask, gulvafløb, bruseniche, radiator
-const EKSIST = `
+// baggrund (tyndt gråt) på alle planer: det, der bliver stående (vindue, faldstamme, gulvafløb, radiatorens plads), og det nye inventar
+const FAST = `
   <rect x="-14.5" y="29.5" width="3" height="109" fill="#e8f1f4" stroke="#555" stroke-width=".3"/>
   <circle class="e" cx="33" cy="9.5" r="6"/><text x="33" y="11.3" text-anchor="middle" style="font-size:4.5px;fill:${EKS}">FS</text>
-  <path class="e" d="M121.4 161 V90 A71 71 0 0 1 192.4 161"/>
-  <rect class="e" x="76.65" y="0" width="35.5" height="18.5" rx="1.2"/><path class="e" d="M81.65 21.9 H107.15 Q109.15 21.9 109.15 23.9 V41 C109.15 53 101.4 62 94.4 62 C87.4 62 79.65 53 79.65 41 V23.9 Q79.65 21.9 81.65 21.9 Z"/>
-  <rect class="e" x="131.4" y="0" width="61" height="45.5" rx="1"/><use href="#s-afloeb" x="175" y="15.5" style="color:${EKS}"/>
+  <use href="#s-afloeb" x="175" y="15.5" style="color:${EKS}"/>
   <rect class="e" x="0" y="48" width="6" height="70"/>`;
+const NYT_INV = FAST + `
+  <path class="e" d="M71 0 L199.9 0 L199.9 50.5 A2.5 2.5 0 0 1 197.4 53 L141 53 C127 53 128 29.6 116 29.6 L71 29.6"/>
+  <rect class="e" x="71" y="0" width="47" height="29.6"/><polygon class="e" points="21,26.5 26,26 26,0 71,0 71,29.6 21,29.6"/>
+  <path class="e" d="M74.85 29.6 V75.6 C74.85 86.6 83.6 93.6 94.4 93.6 C105.2 93.6 113.95 86.6 113.95 75.6 V29.6"/>`;
+const BAGGR = t => [`<path d="M0 0 H10" stroke="${EKS}" stroke-width=".5"/>`, t];
 // rummets omkreds lidt inde fra væggen, åben ved døråbningen (x 121.4–192.4 i sydvæggen)
 const OMKREDS = (() => { const k = ([x, y]) => [156 + .975 * (x - 156), 80 + .975 * (y - 80)];
   const P = RUM.split(' ').map(p => k(p.split(',').map(Number))), ring = [...P.slice(9), ...P.slice(0, 9)], yd = ring[0][1];
   return 'M' + [[k([121.4, 161])[0], yd], ...ring, [k([192.4, 161])[0], yd]].map(q => q.map(v => v.toFixed(2)).join(' ')).join(' L'); })();
 // Symboler og skravering defineres én gang uden for main: ellers forsvinder mønstre (fx T2's skravering) i udskriften, hvor main/.raekke er skjult
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
-const GRAA = [`<path d="M0 0 H10" stroke="${EKS}" stroke-width=".5"/>`, 'eksisterende, fjernes eller skiftes (gråt)'];
+const DOER = (farve, w) => `<path d="M192.4 161 V90 A71 71 0 0 0 121.4 161" fill="none" stroke="${farve}" stroke-width="${w}"/>`;   // ny dør T5: hængslet i højre side set udefra, åbner mod brusenichen
 const rf = (x, y, t, anker = 'start') => `<text class="rf" x="${x}" y="${y}" text-anchor="${anker}">${t}</text>`;
-const plan = (p) => `<svg class="plan" viewBox="-24 -24 350 204" xmlns="http://www.w3.org/2000/svg" role="img">
-  <style>.plan text{font:6px Inter,Arial,sans-serif;fill:#444}.plan .rf{font-weight:700;fill:${NY}}.plan .e{fill:none;stroke:${EKS};stroke-width:.35}.plan .m{fill:none;stroke:#777;stroke-width:.35}.plan .mt{font-size:5px;fill:#777}.plan .h{stroke:#bbb;stroke-width:.25;stroke-dasharray:1 1}.plan .lg{font-size:5.5px}.plan .kb{fill:none;stroke:${NY};stroke-width:.5;stroke-dasharray:2.2 1.2}</style>
+const plan = (p) => `<svg class="plan" viewBox="${p.vb || '-24 -24 350 204'}" xmlns="http://www.w3.org/2000/svg" role="img">
+  <style>.plan text{font:6px Inter,Arial,sans-serif;fill:#444}.plan .rf{font-weight:700;fill:${NY}}.plan .e{fill:none;stroke:${EKS};stroke-width:.35}.plan .m{fill:none;stroke:#777;stroke-width:.35}.plan .mt{font-size:5px;fill:#777}.plan .mh{fill:none;stroke:#999;stroke-width:.3;stroke-dasharray:1.6 1.2}.plan .h{stroke:#bbb;stroke-width:.25;stroke-dasharray:1 1}.plan .lg{font-size:5.5px}.plan .kb{fill:none;stroke:${NY};stroke-width:.5;stroke-dasharray:2.2 1.2}</style>
   <polygon points="${RUM}" fill="#faf8f3" stroke="#333" stroke-width="1.1"/>
-  ${p.bar ? '' : EKSIST}
+  ${p.bar ? DOER(EKS, .35) : NYT_INV + DOER(NY, .4)}
   ${p.tegn}
 </svg>`;
 const legende = p => `<ul class="legende">${p.legend.map(l => `<li><svg viewBox="-1 -4.5 12 9" aria-hidden="true"><g class="plan">${l[0]}</g></svg>${l[1]}</li>`).join('')}</ul>`;
 const tegning = p => plan(p) + legende(p);
 
-// El-plan: målkæder til spots, spots E1–E8 (nummerering som plantegningen), kabelføringer fra X2
+// ---------- Målsætning som på en byggetegning: mållinjerne står uden for tegningen, de korteste mål inderst og de største yderst,
+// regnet fra samme nulpunkt. Stiplede hjælpelinjer fra det målte punkt ud til mållinjen, skråstreg i enderne, tallet over linjen
+// (lodrette mål læses fra højre). pkt = [[sted på mållinjen, hvor hjælpelinjen begynder], …]; null = hjælpelinjen tegnes af et ydre lag.
+// tekst[i] erstatter tallet for stykke i ('' udelader stykket, [tekst, forskydning] flytter tallet langs linjen). k skalerer til tegningens skrift.
+const mSide = (linje, pkt) => { const f = pkt.find(q => q[1] != null); return f && linje < f[1] ? -1 : 1; };
+const mTik = (x, y, k) => `<path class="m" d="M${x - 1.3 * k} ${y + 1.3 * k} L${x + 1.3 * k} ${y - 1.3 * k}"/>`;
+const mTal = t => Array.isArray(t) ? t : [t, 0];
+function kh(y, pkt, tekst = {}, k = 1) { const s = mSide(y, pkt);
+  return pkt.map(([x, f]) => (f == null ? '' : `<path class="mh" d="M${x} ${f} V${y + 1.6 * k * s}"/>`) + mTik(x, y, k)).join('')
+    + pkt.slice(1).map(([x], i) => { const x0 = pkt[i][0], [t, d] = mTal(tekst[i] ?? Math.round(Math.abs(x - x0)));
+        return t === '' ? '' : `<path class="m" d="M${x0} ${y} H${x}"/><text class="mt" x="${(x0 + x) / 2 + d}" y="${y - 1.5 * k}" text-anchor="middle">${t}</text>`; }).join(''); }
+function kv(x, pkt, tekst = {}, k = 1) { const s = mSide(x, pkt);
+  return pkt.map(([y, f]) => (f == null ? '' : `<path class="mh" d="M${f} ${y} H${x + 1.6 * k * s}"/>`) + mTik(x, y, k)).join('')
+    + pkt.slice(1).map(([y], i) => { const y0 = pkt[i][0], [t, d] = mTal(tekst[i] ?? Math.round(Math.abs(y - y0)));
+        return t === '' ? '' : `<path class="m" d="M${x} ${y0} V${y}"/><text class="mt" transform="translate(${x - 1.5 * k} ${(y0 + y) / 2 + d}) rotate(-90)" text-anchor="middle">${t}</text>`; }).join(''); }
+
+// El-plan: målkæder til spots (inderst) og rummets ydermål (yderst), spots E1–E8 (nummerering som plantegningen), kabelføringer fra X2
 const SPOTS = [[110, 45], [174, 45], [238, 45], [286, 45], [46, 117], [110, 117], [174, 117], [238, 117]];
-function maalkaede() {
-  const X = [0, 46, 110, 174, 238, 286, 312], Y = [0, 45, 117, 161];
-  return `<path d="M0 -12 H312" class="m"/>` + X.map(x => `<line x1="${x}" y1="-14" x2="${x}" y2="-10" class="m"/>`).join('')
-    + X.slice(1).map((x, i) => `<text class="mt" x="${(x + X[i]) / 2}" y="-14.5" text-anchor="middle">${x - X[i]}</text>`).join('')
-    + `<path d="M-12 0 V161" class="m"/>` + Y.map(y => `<line x1="-14" y1="${y}" x2="-10" y2="${y}" class="m"/>`).join('')
-    + Y.slice(1).map((y, i) => `<text class="mt" x="-15" y="${(y + Y[i]) / 2 + 2}" text-anchor="end">${y - Y[i]}</text>`).join('')
-    + SPOTS.filter(([x, y]) => y === 45 || x === 46).map(([x, y]) => `<line x1="${x}" y1="${y - 4.5}" x2="${x}" y2="-12" class="h"/>`).join('')
-    + [[110, 45], [46, 117]].map(([x, y]) => `<line x1="${x - 4.5}" y1="${y}" x2="-12" y2="${y}" class="h"/>`).join('');
+function maalkaede() { const k = .85;
+  return kh(-10, [0, 46, 110, 174, 238, 286, 312].map(x => [x, x === 46 ? 112.5 : x % 312 ? 40.5 : null]), {}, k) + kh(-19, [[0, 28.4], [312, 7]], {}, k)
+    + kv(-20, [[0, null], [45, 105.5], [117, 41.5], [161, null]], {}, k) + kv(-29, [[0, 71], [161, 26]], {}, k);
 }
 const KABLER = `<path class="kb" d="M218 164.6 V150 H60 V22 M200 164.6 V150"/>
     <path class="kb" d="M60 45 H286 M46 117 H238 M262 45 V59.6"/>
     <path class="kb" d="M60 22 H167.4 V12.8 M128 22 V12.8 M98 22 V26 M71 22 V14"/>`;
 // baggrund på el-planen: bordplade, glasvæg, bruser og en bue 120 cm fra bruseren (hjælp til elektrikerens zonevurdering)
 const EL_BAGGRUND = `<path class="e" d="M71 0 L199.9 0 L199.9 50.5 A2.5 2.5 0 0 1 197.4 53 L141 53 C127 53 128 29.6 116 29.6 L71 29.6"/>
-    <rect x="214.2" y="7" width="1.6" height="50" fill="#dbeef5" stroke="${EKS}" stroke-width=".35"/>
+    <rect x="214.7" y="7" width=".6" height="50" fill="#dbeef5" stroke="${EKS}" stroke-width=".35"/>
     <circle class="e" cx="262" cy="32" r="3"/><path class="e" d="M262 10 V29"/>
     <circle cx="262" cy="32" r="120" fill="none" stroke="${KV}" stroke-width=".4" stroke-dasharray="1.5 1.5" clip-path="url(#rumklip)"/>`;
 
@@ -333,7 +356,7 @@ const PLANER = {
       [`<path d="M0 0 H10" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1 1 1"/>`, 'afløb fra V1 til V9'],
       [`<rect x="0" y="-3.5" width="10" height="7" fill="none" stroke="${NY}" stroke-width=".45" stroke-dasharray="2.2 1.2"/>`, 'skjult cisterne'],
       [`<g transform="translate(5 0) scale(.45)" style="color:${KV}"><use href="#s-afloeb"/></g>`, 'gulvafløb V11 (under T9)'],
-      GRAA,
+      BAGGR('faldstamme og kasse T2 (baggrund)'),
     ] },
   tomrer: { tegn: `
     <polygon points="${RUM}" fill="none" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2" transform="translate(156 80) scale(.955) translate(-156 -80)"/>
@@ -345,8 +368,8 @@ const PLANER = {
     <path d="M118 2 H137.4 M118 29.6 H137.4" fill="none" stroke="${NY}" stroke-width=".45" stroke-dasharray="2.2 1.2"/>
     <rect x="71" y="0" width="47" height="29.6" fill="#fff" stroke="${NY}" stroke-width=".8"/>
     <path d="M192.4 161 V90 A71 71 0 0 0 121.4 161" fill="none" stroke="${NY}" stroke-width=".8"/><line x1="192.4" y1="161" x2="192.4" y2="90" stroke="${NY}" stroke-width="1.8"/>
-    <rect x="214.2" y="7" width="1.6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>
-    ${rf(150, 105, 'T1', 'middle')}${rf(36, 39, 'T2', 'middle')}${rf(58, 50.5, 'T2 d', 'middle')}${rf(176, 152, 'T5')}${rf(73.5, 14, 'T7')}${rf(120, 17, 'T8')}${rf(140, 41, 'T9')}${rf(219, 34, 'G1')}`,
+    <rect x="214.7" y="7" width=".6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>
+    ${rf(80, 110, 'T1', 'middle')}${rf(36, 39, 'T2', 'middle')}${rf(58, 50.5, 'T2 d', 'middle')}${rf(176, 152, 'T5')}${rf(73.5, 14, 'T7')}${rf(127.7, 17, 'T10', 'middle')}${rf(160, 50, 'T8')}${rf(140, 41, 'T9')}${rf(219, 34, 'G1')}`,
     legend: [
       [`<rect x="0" y="-3.5" width="10" height="7" fill="url(#trae)" stroke="${NY}" stroke-width=".5"/>`, 'ny rørkasse'],
       [`<path d="M0 0 H10" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>`, 'nyt loft'],
@@ -355,24 +378,24 @@ const PLANER = {
       [`<rect x="0" y="-3.5" width="10" height="7" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="2.2 1.2"/>`, 'under loft / bordplade'],
       [`<rect x="0" y="-3.5" width="10" height="7" fill="#fff" stroke="${NY}" stroke-width=".8"/>`, 'ny kasse langs væg'],
       [`<path d="M0 0 H10" stroke="${NY}" stroke-width=".5"/>`, 'bordplade'],
-      [`<rect x="4" y="-4" width="1.6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>`, 'glasvæg G1'],
-      GRAA,
+      [`<rect x="4.5" y="-4" width=".6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>`, 'glasvæg G1'],
+      BAGGR('toilet, gulvafløb og radiator (baggrund)'),
     ] },
-  el: { bar: true, tegn: `
+  el: { bar: true, vb: '-38 -28 364 208', tegn: `
     ${maalkaede()}
     ${EL_BAGGRUND}
     ${KANAL}
     ${KABLER}
     ${SPOTS.map(([x, y], i) => `<use href="#s-spot" x="${x}" y="${y}"/>` + rf(x + 4.5, y - 4.5, 'E' + (i + 1))).join('')}
     <use href="#s-vent" x="262" y="63"/>${rf(266.5, 56, 'M1')}
-    <rect x="137.4" y="0" width="60" height="1.6" fill="${NY}"/><use href="#s-vaeg" x="167.4" y="6"/>${rf(162, 12, 'E9', 'end')}<use href="#s-vaeg" x="128" y="6"/>${rf(133, 13, 'E10')}
+    <rect x="137.4" y="0" width="60" height="1.6" fill="${NY}"/><use href="#s-vaeg" x="167.4" y="6"/>${rf(162, 12, 'E9', 'end')}<use href="#s-vaeg" x="128" y="6"/>${rf(123.5, 13, 'E10', 'end')}
     <use href="#s-tryk" x="200" y="167"/>${rf(204, 172, 'S1')}
     <g transform="translate(38 159) rotate(-90)"><use href="#s-udtag"/></g>${rf(42, 157, 'X1')}
     <use href="#s-daase" x="218" y="167"/>${rf(222, 172, 'X2')}
     <use href="#s-udtag" x="100" y="26"/>${rf(96, 30, 'X3', 'end')}
     <use href="#s-udtag" x="71" y="12"/>${rf(76, 10, 'X5')}
-    <use href="#s-udtag" x="186" y="38"/>${rf(190, 36, 'X4')}
-    <text class="mt" x="222" y="143" style="fill:${KV}">120 cm fra bruser</text>`,
+    <use href="#s-udtag" x="186" y="26"/>${rf(190, 24, 'X4')}
+    <text class="mt" x="223" y="156" style="fill:${KV}">120 cm fra bruser</text>`,
     legend: [
       [`<use href="#s-spot" x="5" y="0"/>`, 'spot'],
       [`<use href="#s-vent" x="5" y="0"/>`, 'ventilator'],
@@ -385,130 +408,137 @@ const PLANER = {
       [`<path d="M0 0 H10" stroke="${VENT}" stroke-width="5.6"/><path d="M0 0 H10" stroke="#e9e6df" stroke-width="5"/><path d="M5 -2.8 V2.8" stroke="${VENT}" stroke-width=".8"/>`, 'samling rør / 90°-bøjning'],
       [`<path d="M2 -2 L8 2" stroke="${VENT}" stroke-width="1"/><circle cx="2" cy="-2" r=".9" fill="${VENT}"/>`, 'tilbageslagsspjæld'],
       [`<path d="M0 0 H10" stroke="${KV}" stroke-width=".5" stroke-dasharray="1.5 1.5"/>`, '120 cm fra bruseren (til zonevurdering)'],
-      [`<path d="M0 0 H10" stroke="${EKS}" stroke-width=".5"/>`, 'bordplade, glasvæg og bruser (baggrund)'],
+      [`<path d="M0 0 H10" stroke="${EKS}" stroke-width=".5"/>`, 'bordplade, glasvæg, bruser og dør (baggrund)'],
     ] },
   glas: { tegn: `
     <path d="M71 0 L199.9 0 L199.9 50.5 A2.5 2.5 0 0 1 197.4 53 L141 53 C127 53 128 29.6 116 29.6 L71 29.6" fill="none" stroke="${NY}" stroke-width=".5"/>
     <rect x="137.4" y="0" width="60" height="44" fill="none" stroke="${NY}" stroke-width=".45" stroke-dasharray="2.2 1.2"/>
-    <rect x="214.2" y="7" width="1.6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".5"/>
+    <rect x="214.7" y="7" width=".6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".5"/>
     <rect x="213" y="51" width="4" height="4" fill="${NY}"/><rect x="213.7" y="6.2" width="2.6" height="2.2" fill="${NY}"/>
-    <path class="m" d="M221 7 V57 M219 7 H223 M219 57 H223"/><text class="mt" x="224" y="34">ca. 50</text>
-    <path class="m" d="M210 2.5 H215 M210 .8 V4.2 M215 .8 V4.2"/><text class="mt" x="217" y="4.3">ca. 4</text>
-    <path class="m" d="M199.9 62 H215 M199.9 60.3 V63.7 M215 60.3 V63.7"/><text class="mt" x="207.4" y="68" text-anchor="middle">ca. 14</text>
+    ${kv(226, [[7, 215.3], [57, 215.3]], { 0: ['47–49', -10] }, .85)}${kh(-6, [[210, 0], [215, 7]], { 0: 'ca. 4' }, .85)}${kh(64, [[199.9, 50.5], [215, 57]], { 0: 'ca. 14' }, .85)}
     <use href="#s-afloeb" x="175" y="15.5" style="color:${KV}"/>
     <path d="M240 40 Q211 40 190 24" fill="none" stroke="${KV}" stroke-width=".7" stroke-dasharray="2 1.2" marker-end="url(#pil)"/>
     ${rf(232, 14, 'G1')}${rf(185, 41, 'T9')}${rf(160, 50, 'T8')}${rf(150, 14, 'V11')}`,
     legend: [
-      [`<rect x="4" y="-4" width="1.6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".5"/>`, 'fast glasvæg'],
-      [`<rect x="3" y="-2" width="4" height="4" fill="${NY}"/>`, 'vægprofil og gulvbeslag (limet)'],
+      [`<rect x="4.5" y="-4" width=".6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".5"/>`, 'fast glasvæg'],
+      [`<rect x="3" y="-2" width="4" height="4" fill="${NY}"/>`, 'vægprofil og limet gulvbeslag'],
       [`<rect x="0" y="-3" width="10" height="6" fill="none" stroke="${NY}" stroke-width=".45" stroke-dasharray="2.2 1.2"/>`, 'underskab'],
       [`<g transform="translate(5 0) scale(.45)" style="color:${KV}"><use href="#s-afloeb"/></g>`, 'gulvafløb V11 (eksist.)'],
       [`<path d="M0 0 H10" stroke="${KV}" stroke-width=".7" stroke-dasharray="2 1.2"/>`, 'vandets vej'],
-      GRAA,
+      BAGGR('toilet og kasser (baggrund)'),
     ] },
   fuger: { tegn: `
     <path d="${OMKREDS}" fill="none" stroke="${MU}" stroke-width=".9" stroke-dasharray="3 1.5"/>
     <path d="M71 3 H199.9 M21 29.6 H74.85 M113.95 29.6 H118 V3 M74.85 34.5 V75.6 C74.85 86.6 83.6 93.6 94.4 93.6 C105.2 93.6 113.95 86.6 113.95 75.6 V34.5" fill="none" stroke="${MU}" stroke-width="1.4" stroke-dasharray="1.2 .8"/>
-    <rect x="71" y="0" width="47" height="29.6" fill="none" stroke="${EKS}" stroke-width=".35"/><polygon points="21,26.5 26,26 26,0 71,0 71,29.6 21,29.6" fill="none" stroke="${EKS}" stroke-width=".35"/>
-    <rect x="214.2" y="7" width="1.6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/><path d="M212.6 7.6 V20" stroke="${MU}" stroke-width="1.4"/>
+    <rect x="214.7" y="7" width=".6" height="50" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/><rect x="213.7" y="6.2" width="2.6" height="2.2" fill="${NY}"/><rect x="213" y="51" width="4" height="4" fill="${NY}"/>
+    <path d="M212.9 7 V10.5 M217.1 7 V10.5" stroke="${MU}" stroke-width="1.2"/><rect x="212.2" y="50.2" width="5.6" height="5.6" fill="none" stroke="${MU}" stroke-width="1"/>
     ${[[309.5, 9.5], [309.5, 92.5], [267.5, 92.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${MU}"/>`).join('')}
-    ${rf(296, 24, 'F1')}${rf(303, 88, 'F3', 'end')}${rf(150, 12, 'F2', 'middle')}${rf(94.4, 103, 'F2', 'middle')}${rf(220, 40, 'G1')}${rf(208, 18, 'F4', 'end')}${rf(48, 16, 'T2', 'middle')}${rf(94.5, 18, 'T7', 'middle')}`,
+    ${rf(296, 24, 'F1')}${rf(303, 88, 'F3', 'end')}${rf(150, 12, 'F2', 'middle')}${rf(94.4, 103, 'F2', 'middle')}${rf(220, 40, 'G1')}${rf(209, 13, 'F4', 'end')}${rf(209, 54.5, 'F4', 'end')}${rf(48, 16, 'T2', 'middle')}${rf(94.5, 18, 'T7', 'middle')}`,
     legend: [
       [`<path d="M0 0 H10" stroke="${MU}" stroke-width=".9" stroke-dasharray="3 1.5"/>`, 'F1: gulv og loft mod væg'],
       [`<path d="M0 0 H10" stroke="${MU}" stroke-width="1.4" stroke-dasharray="1.2 .8"/>`, 'F2: bordplade, kasser og toilet (åben ind mod T7)'],
       [`<circle cx="5" cy="0" r="2" fill="${MU}"/>`, 'F3: lodrette hjørner i brusenichen'],
-      [`<path d="M5 -4 V4" stroke="${MU}" stroke-width="1.4"/>`, 'F4: langs glasvæggens vægprofil'],
-      [`<rect x="4" y="-4" width="1.6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>`, 'glasvæg, ingen fuge under glasset'],
-      GRAA,
+      [`<path d="M5 -4 V4" stroke="${MU}" stroke-width="1.4"/>`, 'F4: vægprofil og gulvbeslag'],
+      [`<rect x="4.5" y="-4" width=".6" height="8" fill="#dbeef5" stroke="${NY}" stroke-width=".4"/>`, 'glasvæg, ingen fuge under glasset'],
+      BAGGR('bordplade, kasser og toilet (baggrund)'),
     ] },
 };
 
 // ---------- Specifikation og komponentlister (samme referencebetegnelser som tegningerne)
 const SPEC = {
   vvs: [
-    '<b>V1</b> Opsatsvask midt på underskab <b>T9</b>, armatur <b>V4</b>, bundventil <b>V2</b>, vandlås <b>V3</b> i T9. VVS sætter vasken i en fugemasse, der er godkendt til bordpladen T8.',
-    '<b>V4</b> Berøringsfrit armatur på 230 V-adapter: udtag <b>X4</b> i T9. VVS kontrollerer pladsen bag vasken (armaturet er tegnet ca. 5 cm fra væggen) og mærker hullerne i T8 op til pladeleverandøren.',
-    'Afløb og vandrør til V1 via T7: langs væggen under T9 og hylden, op i T9. Afspærring under T9. Afløbet kobles på toilettets afløb i T7. Påkoblingen og en eventuel udluftningsventil skal kunne nås (lem i T7, eller ventilen i T9). Synlige rør under hylden i en pæn udførelse.',
-    '<b>V11</b> Eksisterende gulvafløb under T9 bevares som rummets eneste gulvafløb (brusevand). To priser: (a) rensning, ny rist og renovering af vandlåsen uden indgreb i gulvet, (b) udskiftning af brønden med ophugning, tilslutning til gulvets vandtætning og nye fliser. Ved besigtigelsen hældes vand ud i brusenichen for at se, om det løber til V11.',
-    '<b>V9</b> Gulvstående toiletskål tæt mod T7 med løst douchesæde (udgangspunkt: Duravit ME by Starck med SensoWash C). VVS bekræfter, at skål og sæde passer sammen, at sædet har godkendt sikring mod tilbagestrømning, og hvor vand og strøm tilsluttes. Koldt vand og 230 V (X3) fra T7. Vandret afløb bagud (P-lås) Ø102 i 180 mm højde, ført i T7 med bøjning ned i det eksisterende hul i gulvet. Hullets plads måles ved besigtigelsen (afstand fra væggen og fra T2): den afgør T7\'s dybde. Dækker det gamle toilets aftryk. Eksisterende toilet demonteres.',
-    '<b>V10</b> Indbygningscisterne til V9 i T7, betjening forfra: trykplade i fronten af T7 over V9. Den foreslåede cisterne er ca. 44 cm bred og 82 cm høj, så T7 bliver formentlig bredere og lidt højere end tegnet (se Tømrer). VVS oplyser indbygningsmål og kontrollerer, at trykpladen går fri af douchesædets låg. Et montageelement med ramme er et alternativ.',
-    '<b>V5</b> Brusearmatur i brusenichen. Koldt og varmt vand fra fordeler ved V7 over loftet i ét stræk uden samlinger (rør-i-rør, isoleret, så en utæthed viser sig i T2), ned gennem loftet og synligt uden på fliserne til armaturet. Der fræses ikke i væggen, og der er ingen rør i væggene ved brusenichen i dag. VVS foreslår en pæn udførelse (fx forkromede rør i lod over armaturet eller et armatur til tilslutning oppefra) og bekræfter, at det valgte armatur kan tilsluttes sådan. Tæthedsprøve, før loftet lukkes.',
-    '<b>V6</b> Radiator under vinduet. VVS dimensionerer (ydervæg, enkeltglas). Eksisterende radiator demonteres. Fjernvarme: opgangens streng skal lukkes centralt, og det aftales med ejendommen.',
-    '<b>V7</b> Afspærring og fordeler ved faldstammen, tilgængelig gennem døren T2 b. VVS oplyser, hvor stor åbningen skal være. Lejlighedens vand lukkes på ventilerne ved indføringen. En varmtvandsmåler, der ikke bruges, kan udgå.',
-    'Afleveres: tæthedsprøve, fotos af skjulte installationer før lukning, godkendelser for produkterne og vejledning i drift.'],
-  tomrer: [
-    'Eksisterende hængeloft (vådrumsplade fra ca. 2013) demonteres. <b>Stop her:</b> hulrummet fotograferes og gennemgås med bygherre, før noget renses eller lukkes. Skimmel over brusenichen i hjørnet mod skorstenen (formentlig overfladisk, årsag ukendt) afrenses og behandles som regningsarbejde. Fugtmåling før lukning.',
-    '<b>T1</b> Nyt hængeloft i hele rummet, vådrumsegnet, 223 cm over gulv som i dag, ca. 20 cm hulrum over. Lufttæt mod hulrummet: tætnes mod væggen bag pladekanten og om gennemføringer (spots, M1, rør til V5, kanal). Udskæringer til E1–E8 (Ø76 mm) og M1. Lukkes efter en fælles gennemgang: tæthedsprøve på vandrør, afprøvet lys og fotos.',
-    'T1 går i ét ud i vinduesnichen under murværket. I dag har vinduesnichen sin egen loftplade i samme højde, og enden af en plade stikker ned på tværs, hvor murværket stopper. Den kant skal væk, så loftet er én flade uden synlig overgang. Se før og efter nedenfor.',
-    '<b>T2</b> Rørkasse ved faldstammen, gulv til loft: lodret kasse (a), lille dør forneden til V7 (b), kasse foroven om kanalen fra M1 (c) og front på den, der åbnes uden værktøj (d). Forstærkning bag pladen til stikkontakten <b>X5</b> på siden over bordpladen. Se Rørkasse og bordplade nedenfor.',
-    '<b>T7</b> Kasse langs væggen fra T2 til forbi toilettet, i ét med T2 og med fronten i flugt. Rummer V10, toilettets afløb med påkobling fra V1 og tilslutningerne til douchesædet. Lem eller aftagelig frontdel, så de kan nås. Hylde mellem T7 og T9, underside i flugt med T9, front i flugt med T2, åben bagtil.',
-    'T2 og T7 står på et gulv, der bliver vådt, når der bades: nederst en vandtæt sokkel uden træ, ca. 10–15 cm, ikke malet plade ned til gulvet. Skelettet fæstnes i væggen eller limes, uden skruer i gulvet. Tømreren foreslår løsningen.',
-    '<b>T8</b> Bordplade i én højde over T7 og T9, ca. 85 cm over gulv, ca. 53 cm dyb, i flugt med T2 over T7 og blød bue ud til T9. Ca. 9 cm udhæng over T9 foran og 2,5 cm mod G1 med rundt hjørne, mindst 3 cm fri af G1. Lys kvartskomposit, 2 cm. Bæringen skal være skjult: ingen synlige konsoller eller lister. Tømrer og pladeleverandør foreslår bæringen og står inde for den. Skabelon tages, når T7 og T9 sidder, og pladsen til G1 er fastlagt. Huller til V4 og V2 efter opmærkning fra VVS.',
-    '<b>T9</b> Underskab under T8, væghængt med frit gulv under, skyggefuge mod T8.',
-    '<b>G1</b> Glasvæggen monteres af tømreren, se Glasvæg.',
-    '<b>T5</b> Ny dør med karm og gerigter, luftspalte forneden. Vendes i forhold til i dag, så den åbner mod brusenichen. Tømreren foreslår dørtype og tager mål på stedet.',
-    '<b>T6</b> Badets vindue: nye tætningslister (gamle fjernes, rillen renses, ventilen bevares), og rammer, karm og lysning males over indvendigt.',
-    'Maling er med hos tømreren: T1, T2, T7, hylden, T5 og vinduet. Fugerne lægges efter malingen.'],
+['Vask og armatur', [
+    '<b>V1</b> Opsatsvask midt på underskabet <b>T9</b>, med armatur <b>V4</b>, bundventil <b>V2</b> og vandlås <b>V3</b> i T9.',
+    '<b>V4</b> Berøringsfrit armatur på 230 V-adapter fra udtaget <b>X4</b> i T9. Udgår X4 (se El), forsynes V4 fra batteri.',
+    'Afløb og vandrør til V1 fra T7: langs væggen under T10 og T9, op i T9. Afløbet kobles på toilettets afløb i T7. Synlige rør under T10 i en pæn udførelse.']],
+    ['Toilet', [
+    '<b>V9</b> Gulvstående toiletskål tæt mod T7 med løst douchesæde. Koldt vand og 230 V (X3) fra T7. Vandret afløb bagud, ført i T7 ned i det eksisterende hul i gulvet. Skal dække det gamle toilets aftryk.',
+    '<b>V10</b> Indbygningscisterne til V9 i T7 med trykplade i fronten over V9. Den foreslåede cisterne er ca. 44 cm bred og 82 cm høj, så T7 bliver bredere og lidt højere end tegnet.']],
+    ['Bruser og radiator', [
+    '<b>V5</b> Brusearmatur i brusenichen. Koldt og varmt vand fra fordeleren ved V7 over loftet uden samlinger, ned gennem loftet og synligt uden på fliserne til armaturet. Der fræses ikke i væggen. Synlige rør i en pæn udførelse.',
+    '<b>V6</b> Ny radiator under vinduet (ydervæg, enkeltglas). Fjernvarme: opgangens streng lukkes centralt.']],
+    ['Gulvafløb, afspærring og aflevering', [
+    '<b>V11</b> Eksisterende gulvafløb under T9 bevares som rummets eneste gulvafløb. To priser: (a) ny rist og renovering uden indgreb i gulvet, (b) udskiftning af brønden.',
+    '<b>V7</b> Afspærring og fordeler ved faldstammen, tilgængelig gennem døren T2 b.',
+    'Afleveres: tæthedsprøve og fotos af skjulte installationer, før der lukkes.']]],
+  tomrer: [['Loft', [
+    'Eksisterende hængeloft demonteres. <b>Stop her:</b> hulrummet gennemgås med bygherre, før noget renses eller lukkes. Skimmel over brusenichen afrenses som regningsarbejde.',
+    '<b>T1</b> Nyt hængeloft i hele rummet, vådrumsegnet, 223 cm over gulv som i dag. Lufttæt mod hulrummet. Udskæringer til E1–E8 (Ø76 mm) og M1.',
+    'T1 ved vinduesnichen: nichens loft ligger højere end T1 og kan ikke sænkes. Kanten, der i dag stikker ned, hvor murværket stopper, skal væk. Overgangen fra T1 op til nichens loft udføres pænt, fx som en skrå flade. Højdeforskellen er ikke målt. Se før og efter nedenfor.']],
+    ['Rørkasse og kasse langs væggen', [
+    '<b>T2</b> Rørkasse ved faldstammen, gulv til loft: lodret kasse (a), lille dør forneden til V7 (b), kasse foroven om kanalen fra M1 (c) med front, der åbnes uden værktøj (d). Stikkontakten <b>X5</b> sidder på siden over bordpladen. Se Rørkasse og bordplade nedenfor.',
+    '<b>T7</b> Kasse langs væggen fra T2 til forbi toilettet, i ét med T2 og med fronten i flugt. Rummer cisternen V10, toilettets afløb og tilslutningerne til douchesædet, med lem til dem.',
+    '<b>T10</b> Hylde mellem T7 og T9, åben bagtil. Underside i flugt med T9.',
+    'T2 og T7 står på et gulv, der bliver vådt: nederst en vandtæt sokkel uden træ, ca. 10–15 cm. Ingen skruer i gulvet.']],
+    ['Bordplade og underskab', [
+    '<b>T8</b> Bordplade over T7 og T9, ca. 85 cm over gulv og ca. 53 cm dyb, i flugt med T2 over T7 og med blød bue ud til T9. Lys kvartskomposit, 2 cm. Skjult bæring: ingen synlige konsoller eller lister. Ca. 14 cm fri af glasvæggen G1. Huller til V4 og V2.',
+    '<b>T9</b> Underskab under T8, væghængt med frit gulv under, skyggefuge mod T8.']],
+    ['Dør og vindue', [
+    '<b>T5</b> Ny dør med karm og gerigter, luftspalte forneden. Vendes: set udefra åbner den i dag mod venstre, den nye skal åbne mod højre, mod brusenichen.',
+    '<b>T6</b> Badets vindue: nye tætningslister, og rammer, karm og lysning males over indvendigt. Ventilen bevares.']],
+    ['Fliser og maling', [
+    'Fliserne repareres, hvor det gamle toilet, radiatoren og vægventilatoren har siddet.',
+    'Maling: T1, T2, T5, T7, T10 og vinduet.']]],
   el: [
-    '<b>X2</b> DIN-kabinet uden for badet, i tørt rum og i betjeningshøjde, med Q1, Q2, K1, K2 og B1. Pladsen afgøres med elektrikeren ved besigtigelsen. Se X2 nedenfor.',
-    '<b>GT</b> Ny gruppetavle for hele lejligheden, som erstatter den eksisterende. Se Ny eltavle nedenfor.',
-    '<b>X1</b> Forsyning fra gruppen i tavlen. Installationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under og udskiftes (GT). Om badet bliver på den eksisterende gruppe eller får sin egen i den nye tavle, afgøres med elektrikeren. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren. Elektrikeren måler gruppens sikring, tværsnit og øvrige belastning.',
-    '<b>E1–E8</b> Spots, placering jf. plan. Dæmpes i to grupper via <b>K1</b> (bagkant), forslag: E1–E4 og E5–E8. Pærerne dæmpes kun med særlige dæmpere: se Skal afklares under X2.',
-    '<b>S1</b> Nyt 230 V-tryk i den eksisterende dåse ved døren. I dag sidder der en almindelig 230 V-afbryder med et fast udtag under; udtaget bevares. S1 på K1\'s indgange SW1 og SW3 (lus imellem), da SW1 styrer udgang O1 og SW3 udgang O2. Med ét tryk tændes og dæmpes begge grupper sammen; hver gruppe for sig fra appen.',
-    '<b>M1</b> Ventilator i loftet i brusenichen. Fast forsyning, konstant drift. Boost via <b>K2</b> på ventilatorens SL-indgang. Ventilatoren har egen fugtføler.',
-    'Kanal Ø100 over loftet fra M1 til eksisterende hul i ydervæggen, sidste stykke i kassen T2 c. Tilbageslagsspjæld inde i hullet i muren som kanalens start og flange på væggen om røret. Tilgængeligt bag fronten T2 d. Kanalen isoleres mod kondens. Det samlede tryktab (spjæld ca. 27 Pa, rør, bøjninger og rist) skal holdes under ventilatorens ca. 40 Pa: ellers færre bøjninger, et lettere spjæld eller en anden ventilator. Luftmængden måles ved aflevering. Afkast gennem ydervæg er godkendt af kommunen. Eksisterende vægventilator demonteres, og hullet efter den lukkes.',
-    '<b>X3</b> Tilslutning til douchesædet V9 i T7, på egen sikring <b>Q2</b> i X2. Afsluttes efter sædets vejledning, over og ved siden af vandtilslutningen, og skal kunne nås gennem lemmen i T7.',
-    '<b>X4</b> Udtag i underskabet T9 til armaturet V4, kablet ført under bordpladen sammen med rørene. <b>X5</b> Dobbelt stikkontakt på siden af rørkassen T2 over bordpladen, længst fra vask og bruser. Elektrikeren bekræfter pladsen.',
-    '<b>E9</b> Spejl med lys, centreret over V1, fast forsyning. PE fremføres. <b>E10</b> Makeupspejl med lys på arm, på væggen tæt ved venstre side af E9, fast forsyning, egen betjening. Begge forsynes ad kabelvejen til den lampe, der sidder over vasken i dag, trukket nyt når loftet er nede. Bag væggen er trappeopgangen, så der fræses ikke.',
-    'Kabler fra X2 gennem væggen over loftshøjde og over loftet til E1–E8 (to grupper), M1, E9, E10, X3, X4, X5 og S1, og følerkabel til B1 i kanalen.',
-    'Elektrikeren monterer og tilslutter alt i X2 og trækker alle kabler. Bygherre sætter modulerne op bagefter (Wi-Fi og Homey).',
-    'Eksisterende lampe, vægventilator og gamle kabler i badet demonteres. Elektrikeren måler, om der skal laves udligningsforbindelser til radiator og rør, før kasserne lukkes.',
-    'Afleveres: slutkontrol med måleskema, gruppeskema for den nye tavle, mærkning i tavlen af X2 og et skema over X2, som det er udført.'],
+['Forsyning og kabinet', [
+    '<b>X2</b> DIN-kabinet uden for badet, i tørt rum og i betjeningshøjde, med Q1, Q2, K1, K2 og B1. Se X2 nedenfor.',
+    '<b>GT</b> Ny gruppetavle for hele lejligheden, som erstatter den eksisterende. Se El · Ny eltavle.',
+    '<b>X1</b> Forsyning fra gruppen i tavlen. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren.',
+    'Elektrikeren monterer og tilslutter alt i X2. Bygherre sætter modulerne op bagefter (Wi-Fi og Homey).']],
+    ['Lys', [
+    '<b>E1–E8</b> Spots, placering jf. plan. Dæmpes i to grupper via <b>K1</b> (bagkant): E1–E4 og E5–E8. Pærerne kan ifølge Philips kun dæmpes med særlige dæmpere.',
+    '<b>S1</b> Nyt 230 V-tryk i den eksisterende dåse ved døren; det faste udtag under bevares. S1 på K1\'s indgange SW1 og SW3 med lus imellem: ét tryk tænder og dæmper begge grupper.',
+    '<b>E9</b> Spejl med lys, centreret over V1, fast forsyning. <b>E10</b> Makeupspejl med lys på arm, til venstre for E9, fast forsyning. Der fræses ikke i væggen: bag den er trappeopgangen.']],
+    ['Ventilation', [
+    '<b>M1</b> Ventilator i loftet i brusenichen. Fast forsyning, konstant drift. Boost via <b>K2</b> på ventilatorens SL-indgang.',
+    'Kanal Ø100 over loftet fra M1 til det eksisterende hul i ydervæggen, sidste stykke i kassen T2 c, isoleret. Tilbageslagsspjæld inde i hullet i muren og flange på væggen om røret. Ventilatoren holder konstant flow op til ca. 40 Pa; spjældet alene er ca. 27 Pa. Afkast gennem ydervæg er godkendt af kommunen.']],
+    ['Udtag', [
+    '<b>X3</b> Tilslutning til douchesædet V9 i T7, på egen sikring <b>Q2</b> i X2, tilgængelig gennem lemmen i T7. Et beslægtet Duravit-sæde er opgivet til højst 1,65 kW.',
+    '<b>X4</b> Udtag i underskabet T9 til armaturet V4. Må X4 ikke sidde dér efter reglerne for områder, udgår den, og V4 forsynes fra batteri. <b>X5</b> Dobbelt stikkontakt på siden af rørkassen T2 over bordpladen.']],
+    ['Aflevering', [
+    'Afleveres: måleskema, gruppeskema for den nye tavle og et skema over X2, som det er udført.']]],
   glas: [
-    '<b>G1</b> Standard fast walk-in-væg ca. 50 × 200 cm i klart hærdet sikkerhedsglas, sort vægprofil, i åbningen til brusenichen ved bordpladen T8. Monteres af tømreren efter producentens vejledning, når T8 og T9 sidder.',
-    'Ét lille gulvbeslag ved glassets frie ende, limet og ikke boret i gulvet. Ingen gulvprofil og ingen fuge under glasset: vandet skal kunne løbe forbi på begge sider af beslaget til gulvafløbet V11 under T9.',
-    'Stabiliseringsstang kun, hvis producenten kræver den ud over vægprofil og gulvbeslag.',
-    'Vægprofilen sættes nogle centimeter inde fra det udvendige flisehjørne (tegnet 4 cm), så skruerne ikke sprænger flisekanten. Måles på stedet.',
-    'Skruehuller i fliserne: bores uden slag, fyldes med fugemasse før plug og skrue, og fotograferes. Lodret fuge langs vægprofilen (F4) lægges af den, der monterer.',
-    'Glassets underkant og gulvets fald måles, før væggen bestilles. Der er ingen rør eller kabler i væggene ved brusenichen.'],
+    '<b>G1</b> Standard fast walk-in-væg, 47–49 cm bred og ca. 198 cm høj, i klart hærdet sikkerhedsglas, sort vægprofil, i åbningen til brusenichen ved bordpladen T8.',
+    'Ét lille gulvbeslag ved glassets frie ende, limet og ikke boret i gulvet. Ingen gulvprofil og ingen fuge under glasset: vandet skal kunne løbe under til gulvafløbet V11.',
+    'Vægprofilen sættes ca. 4 cm inde fra det udvendige flisehjørne.',
+    'Der er ingen rør eller kabler i væggene ved brusenichen.'],
   fuger: [
-    'Fugerne er vedligeholdelsesfuger og ikke rummets vandtætning. Gamle elastiske fuger skæres ud, fugefladerne renses, og nye lægges med bundstop, hvor spalten er dyb. Fuges efter maling. Badet tages i brug tidligst 24 timer efter sidste fuge.',
-    '<b>F1</b> Gulv mod væg i hele rummet, også under T9 og i brusenichen. Ikke bag T7 og T2 og ikke over dørtrinnet. Lægges, før G1 monteres. Loftet T1 mod væg i hele rummet: synlig afslutning i en fugemasse, der kan males; lufttætningen ligger bag pladen (tømrer).',
-    '<b>F2</b> T8 mod flisevæggen og mod siden af T2. T2 og T7 lodret mod flisevæggen. Soklen under T2 og T7 mod gulvet. Toilettets fod mod gulvet på forkant og sider, med 2–3 cm åbning i hver side ind mod T7, så en utæthed kan ses.',
-    '<b>F3</b> Lodrette hjørner i brusenichen, gulv til loft: skiftes, hvis de er elastiske og nedbrudte. Afgøres ved besigtigelsen.',
-    '<b>F4</b> Vægprofilen til G1 mod flisevæggen: lægges af den, der monterer G1.',
+    'Gamle elastiske fuger skæres ud, og nye lægges. I alt ca. 30–35 m.',
+    '<b>F1</b> Gulv mod væg i hele rummet, også under T9 og i brusenichen. Loftet T1 mod væg: fugemasse, der kan males.',
+    '<b>F2</b> T8 mod flisevæggen og mod siden af T2. T2 og T7 lodret mod flisevæggen. Soklen under T2 og T7 mod gulvet. Toilettets fod mod gulvet på forkant og sider.',
+    '<b>F3</b> Lodrette hjørner i brusenichen, gulv til loft, hvis de er nedbrudte.',
+    '<b>F4</b> Vægprofilen til G1 mod flisevæggen og gulvbeslaget, efter vejledningen til G1.',
     'Dørkarmen T5 mod flisevæg og gulv på badsiden.',
-    'Ingen fuge: under G1, mellem T9 og væg eller T8 (skyggefuge), om døren T2 b og fronten T2 d, og hvor et lækageudløb skal stå åbent. VVS fuger selv vasken V1 mod T8 og tætner om rør og beslag.',
-    'Fugernes bredde og længde måles på stedet, i alt ca. 30–35 m. Tømreren efterlader en jævn spalte på ca. 5 mm mod fliserne.'],
+    'Fugefarve: hvid eller sort, efter hvor fugen sidder.',
+    'Ingen fuge: under G1, mellem T9 og væg eller T8 (skyggefuge), og om døren T2 b og fronten T2 d.'],
 };
 const KOMP = {
   vvs: [
     ['V1', 'Opsatsvask', 'Oval 60 × 40 × 10,3 cm, uden overløb, uden hanehul, lav og blød fordybning, på bordplade T8', 'Grohe Essence Ceramic, hvid', '3960800H', '1', 'Bygherre'],
-    ['V2', 'Bundventil', 'Tvangsåben (kan ikke lukkes), til vask uden overløb, 1¼″. Klemlængde kontrolleres mod V1 og T8', 'Damixa, mat sort', '238606100', '1', 'Bygherre'],
+    ['V2', 'Bundventil', 'Tvangsåben (kan ikke lukkes), til vask uden overløb, 1¼″', 'Damixa, mat sort', '238606100', '1', 'Bygherre'],
     ['V3', 'Vandlås', 'Pladsbesparende, i T9', 'Sanibell', '750655010', '1', 'Bygherre'],
-    ['V4', 'Vaskearmatur', 'Berøringsfri, høj model 279 mm, udløb 140 mm, med 230 V-adapter (udtag X4 i T9). Bestilles via VVS. Reserve: Hansgrohe Talis E 240 mat sort, 71717670', 'Gustavsberg Sensoric 1.0 med 240 mm fodring, mat sort', 'GB4121848153', '1', 'Bygherre'],
-    ['V5', 'Brusearmatur', 'Termostat med brusestang, hovedbruser Ø205, håndbruser. c/c 150. Top i ca. 217 cm ved termostat i 105 cm. Tilslutning fra synlige rør oppefra bekræftes af VVS', 'Hansgrohe Vernis Blend Showerpipe 200, mat sort', '26276670', '1', 'Bygherre'],
-    ['V6', 'Radiator', 'Under vinduet, dimensioneres af VVS', 'VVS', '', '1', 'VVS'],
+    ['V4', 'Vaskearmatur', 'Berøringsfri, høj model 279 mm, udløb 140 mm, med 230 V-adapter (udtag X4 i T9). Reserve: Hansgrohe Talis E 240 mat sort, 71717670', 'Gustavsberg Sensoric 1.0 med 240 mm fodring, mat sort', 'GB4121848153', '1', 'Bygherre'],
+    ['V5', 'Brusearmatur', 'Termostat med brusestang, hovedbruser Ø205, håndbruser. c/c 150. Top i ca. 217 cm ved termostat i 105 cm. Tilsluttes fra synlige rør oppefra', 'Hansgrohe Vernis Blend Showerpipe 200, mat sort', '26276670', '1', 'Bygherre'],
+    ['V6', 'Radiator', 'Under vinduet', 'VVS', '', '1', 'VVS'],
     ['V7', 'Afspærring og fordeler', 'KV og VV ved faldstammen i T2', 'VVS', '', '1 sæt', 'VVS'],
-    ['V9', 'Toiletskål', 'Gulvstående back-to-wall til douchesæde, vandret afløb, skjulte tilslutninger til vand og strøm', 'Udgangspunkt: Duravit ME by Starck gulvstående til SensoWash', 'Afklares (216959, kontrolleres)', '1', 'Bygherre'],
+    ['V9', 'Toiletskål', 'Gulvstående back-to-wall til douchesæde, vandret afløb, skjulte tilslutninger til vand og strøm', 'Udgangspunkt: Duravit ME by Starck gulvstående til SensoWash', 'Afklares (216959)', '1', 'Bygherre'],
     ['V9', 'Douchesæde', 'Løst douchesæde til skålen: vask, varmt sæde, soft close. Koldt vand og 230 V fra T7. Skal passe til skålen og have godkendt sikring mod tilbagestrømning', 'Udgangspunkt: Duravit SensoWash C (Starck C)', 'Afklares', '1', 'Bygherre'],
-    ['V10', 'Cisterne', 'Indbygningscisterne til gulvstående toilet, 6/3 l, betjening forfra, ca. 44 × 82 × 12 cm. Skylleforbindelse til V9 (Ø55) og indbygningsmål afklares af VVS. Alternativ: montageelement med ramme', 'Geberit Omega 12 cm, 82 cm', '109.042.00.1', '1', 'VVS'],
+    ['V10', 'Cisterne', 'Indbygningscisterne til gulvstående toilet, 6/3 l, betjening forfra, ca. 44 × 82 × 12 cm. Alternativ: montageelement med ramme', 'Geberit Omega 12 cm, 82 cm', '109.042.00.1', '1', 'VVS'],
     ['V11', 'Gulvafløb', 'Eksisterende afløb under T9 bevares. To priser: (a) ny rist og renovering uden indgreb i gulvet, (b) udskiftning af brønden', 'VVS', '', '1', 'VVS']],
   tomrer: [
     ['T1', 'Hængeloft', 'Vådrumsegnede plader, hele rummet, 223 cm over gulv, lufttæt, malet', 'Tømrer', '', '', 'Tømrer'],
     ['T2', 'Rørkasse, bad', 'a lodret kasse, b lille dør forneden, c kasse foroven om kanalen, d front der åbnes uden værktøj. Vandtæt sokkel. Males', 'Tømrer', '', '1', 'Tømrer'],
-    ['T5', 'Dør', 'Indvendig dør med karm og gerigter, luftspalte forneden, åbner mod brusenichen. Males', 'Tømreren foreslår', '', '1', 'Tømrer'],
+    ['T5', 'Dør', 'Indvendig dør med karm og gerigter, luftspalte forneden. Vendes: åbner mod højre, mod brusenichen (i dag mod venstre). Males', 'Tømreren foreslår', '', '1', 'Tømrer'],
     ['T6', 'Tætningslister', 'Badets vindue, 4 fag. Svejseliste til eksisterende rille. Vinduet males over indvendigt', 'Primo 6307, grå', '6307-2003-49', 'ca. 12 m', 'Bygherre'],
-    ['T7', 'Kasse langs væg', 'Skelet med vådrumsplader, ca. 30 cm dyb i flugt med T2, lem til installationerne, vandtæt sokkel, hylde mod T9. Bredde efter cisternen', 'Tømrer', '', '1', 'Tømrer'],
+    ['T7', 'Kasse langs væg', 'Skelet med vådrumsplader, ca. 30 cm dyb i flugt med T2, lem til installationerne, vandtæt sokkel. Bredde efter cisternen', 'Tømrer', '', '1', 'Tømrer'],
     ['T8', 'Bordplade', 'Lys kvartskomposit 2 cm, ca. 129 × 53 cm, blød bue ved toilettet, frie hjørner afrundet, skjult bæring', 'Afklares', 'Afklares', '1', 'Tømrer'],
-    ['T9', 'Underskab', 'Væghængt, 60 × 40 × 44 cm (bredde × højde × dybde), 1 skuffe med udskæring til afløb, soft-close. Frontens finish (sort struktur) kontrolleres', 'Dansani Mido+ 60×44, sort', 'P40-1029', '1', 'Bygherre'],
-    ['G1', 'Glasvæg', 'Monteres af tømreren, se Glasvæg', '', '', '1', 'Bygherre']],
+    ['T9', 'Underskab', 'Væghængt, 60 × 40 × 44 cm (bredde × højde × dybde), 1 skuffe med udskæring til afløb, soft-close', 'Dansani Mido+ 60×44, sort', 'P40-1029', '1', 'Bygherre'],
+    ['T10', 'Hylde', 'Mellem T7 og T9, ca. 19 cm bred, åben bagtil, underside i flugt med T9. Males', 'Tømrer', '', '1', 'Tømrer']],
   el: [
-    ['GT', 'Gruppetavle', 'Ny tavle for hele lejligheden på den eksisterende plads, lukket kabinet med låge. Eksisterende grupper overføres, fejlstrømsafbryder, reserve', 'Elektrikeren foreslår', '', '1', 'Elektriker'],
-    ['X1', 'Forsyning', 'Gruppe i tavlen GT med fejlstrømsafbryder og jord (installation i badet fra ca. 2013). Sikring, tværsnit og belastning måles', 'Eksisterende', '', '1', 'Elektriker'],
+    ['X1', 'Forsyning', 'Gruppe i tavlen GT med fejlstrømsafbryder og jord (installation i badet fra ca. 2013)', 'Eksisterende', '', '1', 'Elektriker'],
     ['X2', 'DIN-kabinet', 'Ca. 12 moduler, plast, klasse II, til tørt rum, uden for badet i betjeningshøjde', 'Elektrikerens valg', '', '1', 'Elektriker'],
-    ['Q1', 'Automatsikring', '10 A, karakteristik B, 1P+N (bryder L og N): lys, ventilator, spejle, K1 og K2. Opfylder Shellys krav om højst 10 A B/C foran K1 og K2', 'Elektrikerens valg', '', '1', 'Elektriker'],
-    ['Q2', 'Automatsikring', '10 A, karakteristik B, 1P+N: kun X3 til douchesædet, og sædets afbryder. Størrelse efter sædets vejledning og gruppens sikring', 'Elektrikerens valg', '', '1', 'Elektriker'],
+    ['Q1', 'Automatsikring', '10 A, karakteristik B, 1P+N (bryder L og N): lys, ventilator, spejle, K1 og K2. Shelly kræver højst 10 A B/C foran K1 og K2', 'Elektrikerens valg', '', '1', 'Elektriker'],
+    ['Q2', 'Automatsikring', '10 A, karakteristik B, 1P+N: kun X3 til douchesædet, og sædets afbryder. Størrelse efter sædets vejledning', 'Elektrikerens valg', '', '1', 'Elektriker'],
     ['XL', 'Fordelingsklemmer', 'For L efter Q1. N og PE på kabinettets klemrækker', 'Elektrikerens valg', '', '1', 'Elektriker'],
     ['S1', 'Tryk', '230 V, 1-pol, afbryder med trykfjeder (impulstryk), 1 modul, hvid, i eksisterende dåse ved døren', 'LK FUGA', '542D6001 + 505N0000', '1', 'Elektriker'],
     ['K1', 'Dæmper, lys', '2 kanaler, bagkant, højst 200 W og 0,9 A pr. kanal, 4 indgange (SW1–SW4), strømmåling, Wi-Fi og LAN, DIN 1 modul, −20 til 40 °C, 30–70 % RH', 'Shelly Pro Dimmer 2PM', 'SPDM-002PE01EU', '1', 'Bygherre'],
@@ -516,26 +546,26 @@ const KOMP = {
     ['B1', 'Følermodul', '1-Wire: én DHT22 (temperatur og fugt) eller op til 5 DS18B20. Sidder op ad K2. DIN 1 modul', 'Shelly Pro Sensor Add-on', '', '1', 'Bygherre'],
     ['B1', 'Føler', 'Temperatur og fugt i kanalen ved T2 c, kapslet og med forskruning i røret', 'Bygherrens valg', '', '1', 'Bygherre'],
     ['E1–E8', 'Spots', 'Indbygningsspot IP65, klasse II, hul Ø76 mm, dybde 110 mm', 'Astro Minima Round, mat sort', '1249017', '8', 'Bygherre'],
-    ['E1–E8', 'Lyskilder', 'LED GU10 3,7 W 927 36°, 355 lm, dæmpbar kun med særlige dæmpere, 2 i reserve', 'Philips MASTER LEDspot Value', '929004247902', '10', 'Bygherre'],
-    ['M1', 'Ventilator', 'Loft- eller vægmonteret, IPX4, klasse II. Konstant drift 15 l/s (dip-switch), konstant flow til ca. 40 Pa, fugtstyring 60–90 % RF, overstyring via 230 V-indgang (K2), 4–7 W. Ledningsdiagram kontrolleres ved levering', 'Thermex Ecoair Design m/hygrostat (Soler & Palau Ecoair Design Ecowatt H)', '200.34.3133.2', '1', 'Bygherre'],
+    ['E1–E8', 'Lyskilder', 'LED GU10 3,7 W 927 36°, 355 lm, dæmpbar kun med særlige dæmpere, højst 45 °C omkring pæren, 2 i reserve', 'Philips MASTER LEDspot Value', '929004247902', '10', 'Bygherre'],
+    ['M1', 'Ventilator', 'Loft- eller vægmonteret, IPX4, klasse II. Konstant drift 15 l/s (dip-switch), konstant flow til ca. 40 Pa, fugtstyring 60–90 % RF, overstyring via 230 V-indgang (K2), 4–7 W', 'Thermex Ecoair Design m/hygrostat (Soler & Palau Ecoair Design Ecowatt H)', '200.34.3133.2', '1', 'Bygherre'],
     ['M1', 'Kanal', 'Ø100, ca. 3 m rør og 5 bøjninger 90° med nipler, isoleret, over loftet og i T2 c, til eksisterende hul i ydervæggen', 'Entreprenørens valg', '', '1', 'Entreprenør'],
-    ['M1', 'Tilbageslagsspjæld', 'Ø100, stål, inde i hullet i ydervæggen som kanalens start, med flange på væggen om røret, tilgængeligt bag fronten T2 d. Tryktab ca. 27 Pa ved 15 l/s: samlet tryktab kontrolleres mod M1', 'Lindab DOSU 100', '505845', '1', 'Entreprenør'],
-    ['X3', 'Tilslutning, douchesæde', 'I T7 bag lemmen, på Q2. Stikkontakt med jord eller fast tilslutning efter sædets vejledning', 'LK FUGA', '501D0011 (kontrolleres)', '1', 'Elektriker'],
+    ['M1', 'Tilbageslagsspjæld', 'Ø100, stål, inde i hullet i ydervæggen som kanalens start, med flange på væggen om røret, tilgængeligt bag fronten T2 d. Tryktab ca. 27 Pa ved 15 l/s', 'Lindab DOSU 100', '505845', '1', 'Entreprenør'],
+    ['X3', 'Tilslutning, douchesæde', 'I T7 bag lemmen, på Q2. Stikkontakt med jord eller fast tilslutning efter sædets vejledning', 'LK FUGA', '501D0011', '1', 'Elektriker'],
     ['X4', 'Udtag', 'I underskabet T9 til armaturet V4', 'LK FUGA', '', '1', 'Elektriker'],
-    ['X5', 'Dobbelt stikkontakt', 'Med jord, på siden af T2 over bordpladen. Kapsling efter pladsen', 'Elektrikerens valg', '', '1', 'Elektriker'],
-    ['E9', 'Spejl med lys', '60 × 80 × 3,1 cm, rammeløst med afrundede hjørner, IP44, 30 W LED, touch-dæmpning, fast 230 V. Beskyttelsesklasse afklares', 'Dansani Mido+ Glow', '94660', '1', 'Bygherre'],
-    ['E10', 'Makeupspejl med lys', 'Ø16 cm, 3× forstørrelse, LED, teleskoparm, IP20, fast 230 V. Elektrikeren vurderer, om pladsen kræver en tættere model', 'Hansgrohe AddStoris, mat sort', '41790670', '1', 'Bygherre']],
+    ['X5', 'Dobbelt stikkontakt', 'Med jord, på siden af T2 over bordpladen', 'Elektrikerens valg', '', '1', 'Elektriker'],
+    ['E9', 'Spejl med lys', '60 × 80 × 3,1 cm, rammeløst med afrundede hjørner, IP44, 30 W LED, touch-dæmpning, fast 230 V', 'Dansani Mido+ Glow', '94660', '1', 'Bygherre'],
+    ['E10', 'Makeupspejl med lys', 'Ø16 cm, 3× forstørrelse, LED, teleskoparm, IP20, fast 230 V', 'Hansgrohe AddStoris, mat sort', '41790670', '1', 'Bygherre']],
   glas: [
-    ['G1', 'Glasvæg', 'Standard fast walk-in-væg, 6 mm klart hærdet sikkerhedsglas, sort vægprofil, gulvbeslag ved den frie ende. Bredde 47–49 cm, højde 197,8 cm. Montagevejledningen læses, før væggen bestilles', 'Udgangspunkt: Dansani Match fast væg 47–49 cm, sort', 'Afklares (D51-03, kontrolleres)', '1', 'Bygherre']],
+    ['G1', 'Glasvæg', 'Standard fast walk-in-væg, 6 mm klart hærdet sikkerhedsglas, sort vægprofil, gulvbeslag ved den frie ende. Bredde 47–49 cm, højde 197,8 cm', 'Udgangspunkt: Dansani Match fast væg 47–49 cm, sort', 'Afklares (D51-03)', '1', 'Bygherre']],
   fuger: [
-    ['F1, F3', 'Fugemasse, gulv og hjørner', 'Neutral vådrumssilikone med svampehæmning, farve som flisefugen', 'Entreprenørens valg', '', '', 'Entreprenør'],
+    ['F1, F3', 'Fugemasse, gulv og hjørner', 'Neutral vådrumssilikone med svampehæmning, hvid eller sort efter stedet', 'Entreprenørens valg', '', '', 'Entreprenør'],
     ['F1', 'Fugemasse, loft', 'Fugemasse, der kan males, hvid', 'Entreprenørens valg', '', '', 'Entreprenør'],
     ['F2', 'Fugemasse, bordplade', 'Neutral silikone, der ikke misfarver sten, godkendt af leverandøren af T8', 'Entreprenørens valg', '', '', 'Entreprenør'],
-    ['F2', 'Fugemasse, kasser og toilet', 'Neutral vådrumssilikone, farve aftales', 'Entreprenørens valg', '', '', 'Entreprenør'],
-    ['F4', 'Fugemasse, glasvæg', 'Efter vejledningen til G1, farve aftales (sort som profilen eller som flisefugen)', 'Entreprenørens valg', '', '', 'Entreprenør']],
+    ['F2', 'Fugemasse, kasser og toilet', 'Neutral vådrumssilikone, hvid eller sort efter stedet', 'Entreprenørens valg', '', '', 'Entreprenør'],
+    ['F4', 'Fugemasse, glasvæg', 'Efter vejledningen til G1. Vægprofil og gulvbeslag, hvid eller sort efter stedet', 'Entreprenørens valg', '', '', 'Entreprenør']],
 };
-const tabel = rows => `<div class="tabel"><table class="prod"><tr><th>Ref.</th><th>Komponent</th><th>Type / data</th><th>Fabrikat / model</th><th>Varenr.</th><th>Antal</th><th>Leveres af (forslag)</th></tr>`
-  + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table></div>';
+const tabel = rows => `<div class="tabel"><table class="prod"><tr><th>Ref.</th><th>Komponent</th><th>Type / data</th><th>Fabrikat / model</th><th>Varenr.</th><th>Antal</th></tr>`
+  + rows.map(r => '<tr>' + r.slice(0, 6).map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table></div>';   // sidste felt (hvem der leverer) vises kun under Indkøb
 
 // ---------- Strømvejsskema (IEC 60617 symboler, IEC 81346 betegnelser). Kun betegnelser og klemmemærker som tekst.
 const S = '#1f1f1f';
@@ -545,99 +575,104 @@ const prik = (x, y, c = S) => `<circle cx="${x}" cy="${y}" r="1.1" fill="${c}"/>
 const klemme = (x, y, c = S) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#fff" stroke="${c}" stroke-width=".6"/>`;
 const ref = (x, y, t, anker = 'start') => `<text x="${x}" y="${y}" class="ref" text-anchor="${anker}">${t}</text>`;
 const pin = (x, y, t, anker = 'middle') => `<text x="${x}" y="${y}" class="pin" text-anchor="${anker}">${t}</text>`;
-function slutte(x, y1, y2) { const a = y1 + (y2 - y1) * .3, b = y1 + (y2 - y1) * .7;            // lodret sluttekontakt
-  return el(`M${x} ${y1} V${a} M${x} ${b} V${y2} M${x} ${b} L${x - 4.5} ${a + .8}`); }
-const kontakt = (x, y, navn) => slutte(x, y - 9, y + 9) + ref(x + 5, y + 2, navn);
-function tryk(x, y, navn) {                                        // trykknap: sluttekontakt med manuel betjening
-  return slutte(x, y - 9, y + 9) + el(`M${x - 3} ${y} H${x - 7} M${x - 7} ${y - 2.5} V${y + 2.5}`) + ref(x - 9, y + 2, navn, 'end'); }
-function armatur(x, y, r = 4.5) { const d = r * .7;
-  return `<circle cx="${x}" cy="${y}" r="${r}" class="sym"/>` + el(`M${x - d} ${y - d} L${x + d} ${y + d} M${x + d} ${y - d} L${x - d} ${y + d}`); }
-const motor = (x, y, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" class="sym"/><text x="${x}" y="${y + .5}" class="ref" text-anchor="middle">M</text>` + pin(x, y + 4.6, '1~');
+// Symboler efter IEC 60617. Alle kontakter har samme størrelse (18 lang: fast del 6, åbning 6, bevægelig del 6), og alt står på samme gitter.
+const KL = 18;
+const slutte = (x, y) => el(`M${x} ${y} V${y + 6} M${x} ${y + KL} V${y + 12} L${x - 4.5} ${y + 6.8}`);          // sluttekontakt, lodret (07-02-01)
+const kryds = (x, y) => el(`M${x - 1.2} ${y - 1.2} L${x + 1.2} ${y + 1.2} M${x - 1.2} ${y + 1.2} L${x + 1.2} ${y - 1.2}`);   // afbryderfunktion: kryds på den faste kontakt (07-13-05)
+const kobling = d => `<path d="${d}" class="kob"/>`;                                                          // mekanisk forbindelse, stiplet (02-12-01)
+const ramme = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="ramme"/>`;            // apparatets omrids
+const lampe = (x, y) => `<circle cx="${x}" cy="${y}" r="4.5" class="sym"/>` + el(`M${x - 3.2} ${y - 3.2} L${x + 3.2} ${y + 3.2} M${x + 3.2} ${y - 3.2} L${x - 3.2} ${y + 3.2}`);   // lampe (08-10-01)
+const motor = (x, y) => `<circle cx="${x}" cy="${y}" r="6" class="sym"/><text x="${x}" y="${y + .6}" class="ref" text-anchor="middle">M</text>` + pin(x, y + 4.9, '1~');
 const klasse2 = (x, y) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" class="sym"/><rect x="${x - 1.8}" y="${y - 1.8}" width="3.6" height="3.6" class="sym"/>`;
-// spole (A1/A2) med krydshenvisning til kontaktens strømvej
-function spole(x, y, navn, kontaktvej) {
-  return `<rect x="${x - 4}" y="${y - 7}" width="8" height="14" class="sym"/>` + ref(x + 7, y + 2, navn)
-    + pin(x + 1.5, y - 8.5, 'A1', 'start') + pin(x + 1.5, y + 11, 'A2', 'start')
-    + `<path d="M${x + 6} ${y + 13} V${y + 15} M${x + 6} ${y + 17.5} V${y + 19.5} M${x + 6} ${y + 17.5} L${x + 4.2} ${y + 15.4}" class="el" style="stroke-width:.45"/>`
-    + pin(x + 8.5, y + 18, kontaktvej, 'start');
-}
-// indgangsklemme (mærke t) ud for et symbol med venstre kant ved xs, fra ledning i strømvej sx (nederste ende sy)
-function indgang(xs, y, t, sx, sy) { const kx = xs - 5.5;
-  return klemme(kx, y) + pin(kx, y - 3, t) + el(`M${kx + 1.5} ${y} H${xs}`) + el(`M${sx} ${sy} V${y} H${kx - 1.5}`); }
 
-const yL = 18, yN = 134, yPE = 146, x0 = -16, x1 = 424, yS = 80, yK = 53, yE = 112.5;
-let D = `<svg class="skema" viewBox="-34 0 474 160" xmlns="http://www.w3.org/2000/svg" role="img">
-  <style>.skema text{font:5.5px Inter,Arial,sans-serif;fill:#444}.skema .ref{font-weight:700;fill:${S};font-size:6px}.skema .pin{font-size:4px;fill:#555}.skema .el{fill:none;stroke:${S};stroke-width:.7}.skema .sym{fill:#fff;stroke:${S};stroke-width:.7}</style>`;
-// udtag med jord (halvcirkel, IEC 60617-11) i strømvej x
-const udtag = (x, navn) => el(`M${x} ${yE} V${yN}`) + prik(x, yN)
-   + `<path d="M${x - 5} ${yE - 4} H${x + 5} M${x - 5} ${yE - 4} A5 5 0 0 0 ${x + 5} ${yE - 4}" class="el"/>` + pe(`M${x + 4} ${yE + .5} H${x + 11} V${yPE}`) + prik(x + 11, yPE, PEF) + ref(x + 4, 105, navn);
-// X1: forsyning og skinner L, N, PE. Q1 (1P+N) i L og N: lys, ventilator, spejle og moduler ligger efter Q1. X3 tages ud før Q1 over sin egen Q2
-D += klemme(x0, yL) + klemme(x0, yN) + klemme(x0, yPE, PEF) + ref(x0 - 4, yL - 4, 'X1')
-   + pin(x0 - 4, yL + 1.5, 'L', 'end') + pin(x0 - 4, yN + 1.5, 'N', 'end') + pin(x0 - 4, yPE + 1.5, 'PE', 'end')
-   + el(`M${x0 + 1.5} ${yL} H27 M37 ${yL} H${x1} M37 ${yL} L27.8 ${yL - 4.5} M25.8 ${yL - 1.2} L28.2 ${yL + 1.2} M25.8 ${yL + 1.2} L28.2 ${yL - 1.2}`)
-   + el(`M${x0 + 1.5} ${yN} H27 M37 ${yN} H${x1} M37 ${yN} L27.8 ${yN - 4.5}`) + pe(`M${x0 + 1.5} ${yPE} H${x1}`) + ref(39, yL - 4, 'Q1')
-   + `<path d="M32.4 ${yL - 2.2} V${yN - 2.2}" fill="none" stroke="${S}" stroke-width=".4" stroke-dasharray="1.6 1.4"/>`;
-// X2: DIN-kabinet med Q1, Q2, K1 og K2 (punkt-streg-ramme). Følermodulet B1 er lavvolt og vises ikke her
-D += `<rect x="-8" y="7" width="232" height="95" fill="none" stroke="${S}" stroke-width=".5" stroke-dasharray="4 1.2 .8 1.2"/>` + ref(226, 12, 'X2');
-// 1: X3 til douchesædet over Q2 (1P+N, N-polen er ikke tegnet)
-D += prik(4, yL) + el(`M4 ${yL} V30`) + slutte(4, 30, 48) + el(`M2.9 36.2 L5.1 38.4 M2.9 38.4 L5.1 36.2`) + ref(8, 41, 'Q2') + pin(8, 46, '1P+N', 'start') + el(`M4 48 V${yE - 4}`) + udtag(4, 'X3');
-// 2: S1 ved døren, til K1's indgange SW1 og SW3
-D += prik(44, yL) + el(`M44 ${yL} V105`) + tryk(44, 114, 'S1') + el(`M44 123 V127 H54 V${yS} H59`) + klemme(60.5, yS) + pin(60.5, yS - 3, 'SW1/3') + el(`M62 ${yS} H66`);
-// 3: K1 dæmper med to udgange
-D += prik(81, yL) + el(`M81 ${yL} V66`) + `<rect x="66" y="66" width="30" height="28" class="sym"/>` + ref(81, 82, 'K1', 'middle') + el(`M81 94 V${yN}`) + prik(81, yN)
-   + pin(83, 63.5, 'L', 'start') + pin(83, 99.5, 'N', 'start') + pin(98, 72.5, 'O1', 'start') + pin(98, 84.5, 'O2', 'start');
-// 4 og 5: E5–E8 på O2 og E1–E4 på O1
-D += el(`M96 86 H112 V${yE - 4.5}`) + armatur(112, yE) + el(`M112 ${yE + 4.5} V${yN}`) + prik(112, yN) + ref(105, 111, 'E5–E8', 'end') + klasse2(101, 118)
-   + el(`M96 74 H140 V${yE - 4.5}`) + armatur(140, yE) + el(`M140 ${yE + 4.5} V${yN}`) + prik(140, yN) + ref(147, 111, 'E1–E4') + klasse2(150, 118);
-// 6: K2-spole
-D += prik(175, yL) + el(`M175 ${yL} V${yS - 7}`) + spole(175, yS, 'K2', '7') + el(`M175 ${yS + 7} V${yN}`) + prik(175, yN);
-// 7: K2-kontakt (potentialfri) til M1's SL-indgang (boost)
-D += prik(210, yL) + el(`M210 ${yL} V${yK - 9}`) + kontakt(210, yK, 'K2') + indgang(244, yE, 'SL', 210, yK + 9);
-// 8: M1 fast forsyning. PE føres frem og afsluttes, selv om ventilatoren er klasse II
-D += prik(250, yL) + el(`M250 ${yL} V${yE - 6}`) + motor(250, yE) + el(`M250 ${yE + 6} V${yN}`) + prik(250, yN)
-   + pe(`M256 ${yE} H266 V${yPE}`) + prik(266, yPE, PEF) + ref(258, 105, 'M1');
-// 9 og 10: E9 og E10 fast forsyning, PE fremført
-D += prik(310, yL) + el(`M310 ${yL} V${yE - 4.5}`) + armatur(310, yE) + el(`M310 ${yE + 4.5} V${yN}`) + prik(310, yN)
-   + pe(`M314.5 ${yE} H324 V${yPE}`) + prik(324, yPE, PEF) + ref(316, 105, 'E9');
-D += prik(346, yL) + el(`M346 ${yL} V${yE - 4.5}`) + armatur(346, yE) + el(`M346 ${yE + 4.5} V${yN}`) + prik(346, yN)
-   + pe(`M350.5 ${yE} H360 V${yPE}`) + prik(360, yPE, PEF) + ref(350, 105, 'E10');
+// Gitter. Vandret: indgående L og N, automatsikringer, L-skinne, moduler, (rammens bund), komponenter i badet, N-skinne, PE-skinne.
+const yL0 = 12, yN0 = 20, QY = 28, yL = 66, MY = 76, MB = 108, yE = 138, yN = 158, yPE = 170, x0 = -30, LBY = yE - 14;
+const KOL = [10, 78, 130, 164, 198, 232, 266, 300, 334, 368, 402, 446];          // strømvejene 1–12
+const xEnd = KOL[11];
+let D = `<svg class="skema" viewBox="-48 -7 536 193" xmlns="http://www.w3.org/2000/svg" role="img">
+  <style>.skema text{font:5.8px Inter,Arial,sans-serif;fill:#444}.skema .ref{font-weight:700;fill:${S};font-size:6.8px}.skema .pin{font-size:5.6px;fill:#555}.skema .el{fill:none;stroke:${S};stroke-width:.7}.skema .sym{fill:#fff;stroke:${S};stroke-width:.7}.skema .ramme{fill:none;stroke:${S};stroke-width:.5}.skema .kob{fill:none;stroke:${S};stroke-width:.45;stroke-dasharray:1.4 1.1}</style>`;
+const navn = (x, t, dx = 7) => ref(x + dx, LBY, t);                              // betegnelser i badet: på samme linje, til højre for strømvejen
+// Automatsikring 1P+N: N-pol og L-pol (med kryds) i fælles ramme med mekanisk forbindelse. Q1 og Q2 er samme symbol
+function automat(xN, t) { const xL = xN + 10, y = QY + 6;
+  return ramme(xN - 8, QY, 38, 30) + slutte(xN, y) + slutte(xL, y) + kryds(xL, y + 6) + kobling(`M${xN - 2.25} ${y + 9.4} H${xL - 2.25}`)
+    + ref(xL + 4, QY + 13, t) + pin(xL + 4, QY + 19.5, 'B10', 'start') + pin(xL + 4, QY + 25.5, '1P+N', 'start'); }
+// Stikkontakt, alpolet: tre hunkontakter (03-03-01) L, N og PE i fælles ramme. L oppefra og N nedefra i strømvejen, PE 11 til højre
+function stik(x, t, nFra, sidste) { const cx = x + 22;
+  const hun = (y, m) => el(`M${cx + 2.5} ${y - 2.5} A2.5 2.5 0 0 0 ${cx + 2.5} ${y + 2.5}`) + pin(cx + 4.5, y + 1.7, m, 'start');
+  return ramme(x + 15, yE - 12, 20, 24) + hun(yE - 7, 'L') + hun(yE, 'N') + hun(yE + 7, 'PE')
+    + el(`M${x} ${yE - 7} H${cx} ${nFra || `M${x + 5.5} ${yN}`} V${yE} H${cx}`) + (nFra || sidste ? '' : prik(x + 5.5, yN))
+    + pe(`M${x + 11} ${yPE} V${yE + 7} H${cx}`) + (sidste ? '' : prik(x + 11, yPE, PEF)) + navn(x, t, 15); }
+const jord = x => pe(`M${x + 4.5} ${yE} H${x + 11} V${yPE}`) + prik(x + 11, yPE, PEF);                           // PE til en lampe: samme afstand som ved stikkontakterne
+const peKlemme = x => pe(`M${x + 11} ${yE + 13.5} V${yPE}`) + klemme(x + 11, yE + 12, PEF) + prik(x + 11, yPE, PEF) + pin(x + 14, yE + 13.8, 'PE', 'start');   // klasse II: PE føres frem og afsluttes i en klemme
+
+// X2: DIN-kabinet (punkt-streg, 02-01-06) med Q1, Q2, K1 og K2. Følermodulet B1 er lavvolt og vises ikke her
+D += `<rect x="-16" y="4" width="304" height="112" fill="none" stroke="${S}" stroke-width=".5" stroke-dasharray="5 1.4 1 1.4"/>` + ref(-16, .5, 'X2') + pin(-6, .5, 'DIN-kabinet', 'start');
+// X1: forsyning L, N, PE. Q2 og Q1 tappes fra de indgående skinner
+D += klemme(x0, yL0) + klemme(x0, yN0) + klemme(x0, yPE, PEF) + ref(x0 - 4, yL0 - 5.5, 'X1', 'end')
+   + pin(x0 - 4, yL0 + 1.8, 'L', 'end') + pin(x0 - 4, yN0 + 1.8, 'N', 'end') + pin(x0 - 4, yPE + 1.8, 'PE', 'end')
+   + el(`M${x0 + 1.5} ${yL0} H66 V${QY + 6} M${x0 + 1.5} ${yN0} H56 V${QY + 6} M10 ${yL0} V${QY + 6} M0 ${yN0} V${QY + 6}`) + prik(10, yL0) + prik(0, yN0)
+   + automat(0, 'Q2') + automat(56, 'Q1')
+   + el(`M56 ${QY + 24} V${yN} H${xEnd + 5.5} M66 ${QY + 24} V${yL} H${xEnd}`) + pe(`M${x0 + 1.5} ${yPE} H${xEnd + 11}`);
+// 1: X3 til douchesædet på sin egen Q2
+D += el(`M10 ${QY + 24} V${yE - 7}`) + stik(10, 'X3', `M0 ${QY + 24}`);
+// 2: S1 ved døren (trykknap, 07-07-02): L ud til trykket og retur til K1's indgange SW1 og SW3 (lus)
+D += prik(KOL[1], yL) + el(`M${KOL[1]} ${yL} V${yE - 9} M${KOL[1]} ${yE + 9} V${yE + 13} H100 V${MB} M100 ${MB + 4} H116 V${MB}`) + slutte(KOL[1], yE - 9)
+   + kobling(`M${KOL[1] - 2.25} ${yE + .4} H${KOL[1] - 10}`) + el(`M${KOL[1] - 8.5} ${yE - 2.1} H${KOL[1] - 10} V${yE + 2.9} H${KOL[1] - 8.5}`)
+   + prik(100, MB + 4) + navn(KOL[1], 'S1');
+// 3–5: K1 dæmper (klemmer som på modulet): forsyning L–N og de to udgange lige ned til hver sin gruppe spots (klasse II: PE afsluttes i en klemme)
+D += `<rect x="90" y="${MY}" width="122" height="${MB - MY}" class="sym"/>` + ref(151, 94, 'K1', 'middle')
+   + pin(100, 105.5, 'SW1') + pin(116, 105.5, 'SW3') + pin(KOL[2], 105.5, 'N') + pin(KOL[3], 105.5, 'O1') + pin(KOL[4], 105.5, 'O2') + pin(KOL[2], 82.5, 'L')
+   + prik(KOL[2], yL) + el(`M${KOL[2]} ${yL} V${MY} M${KOL[2]} ${MB} V${yN}`) + prik(KOL[2], yN);
+for (const [k, t] of [[3, 'E1–E4'], [4, 'E5–E8']]) D += el(`M${KOL[k]} ${MB} V${yE - 4.5} M${KOL[k]} ${yE + 4.5} V${yN}`) + lampe(KOL[k], yE) + prik(KOL[k], yN) + navn(KOL[k], t) + klasse2(KOL[k] + 11, yE) + peKlemme(KOL[k]);
+// 6–7: K2 relæmodul (klemmer som på modulet): fast forsyning L–N (6). Indeni relæspole (07-15-01) og sluttekontakt I1–O1 (7) med
+// mekanisk forbindelse; spolen styres af modulet (Wi-Fi/LAN), ikke direkte af L–N. Kontakten går til M1's SL-indgang (boost)
+const xK = KOL[5] + 17, yK = 95.4;                                                // spolens midte: ud for kontaktens bevægelige del
+D += `<rect x="${KOL[5] - 10}" y="${MY}" width="58" height="${MB - MY}" class="sym"/>` + ref(xK, 83, 'K2', 'middle') + pin(xK, 89, 'Wi-Fi/LAN')
+   + pin(KOL[5] - 1.5, 82.5, 'L', 'end') + pin(KOL[5] - 1.5, 105.5, 'N', 'end') + pin(KOL[6] + 2.5, 82.5, 'I1', 'start') + pin(KOL[6] + 2.5, 105.5, 'O1', 'start')
+   + prik(KOL[5], yL) + el(`M${KOL[5]} ${yL} V${MY} M${KOL[5]} ${MB} V${yN}`) + prik(KOL[5], yN)
+   + `<rect x="${xK - 5}" y="${yK - 3}" width="10" height="6" class="sym"/>` + el(`M${xK} ${yK - 5} V${yK - 3} M${xK} ${yK + 3} V${yK + 5}`)
+   + prik(KOL[6], yL) + el(`M${KOL[6]} ${yL} V86`) + slutte(KOL[6], 86) + kobling(`M${xK + 5} ${yK} H${KOL[6] - 2.25}`)
+   + el(`M${KOL[6]} 104 V${yE} H${KOL[7] - 6}`) + pin(KOL[7] - 12, yE - 2, 'SL');
+// 8: M1 fast forsyning. Klasse II: PE føres frem og afsluttes i en klemme, ikke på ventilatoren
+D += prik(KOL[7], yL) + el(`M${KOL[7]} ${yL} V${yE - 6} M${KOL[7]} ${yE + 6} V${yN}`) + motor(KOL[7], yE) + prik(KOL[7], yN) + navn(KOL[7], 'M1') + klasse2(KOL[7] + 11, yE)
+   + peKlemme(KOL[7]);
+// 9 og 10: E9 og E10 fast forsyning med PE
+for (const [k, t] of [[8, 'E9'], [9, 'E10']]) D += prik(KOL[k], yL) + el(`M${KOL[k]} ${yL} V${yE - 4.5} M${KOL[k]} ${yE + 4.5} V${yN}`) + lampe(KOL[k], yE) + prik(KOL[k], yN) + navn(KOL[k], t) + jord(KOL[k]);
 // 11 og 12: X4 (udtag i T9 til V4) og X5 (dobbelt stikkontakt på T2); fordelingen på sikringer er elektrikerens
-D += prik(382, yL) + el(`M382 ${yL} V${yE - 4}`) + udtag(382, 'X4') + prik(410, yL) + el(`M410 ${yL} V${yE - 4}`) + udtag(410, 'X5');
+D += prik(KOL[10], yL) + el(`M${KOL[10]} ${yL} V${yE - 7} M${xEnd} ${yL} V${yE - 7}`) + stik(KOL[10], 'X4') + stik(xEnd, 'X5', '', true);
 // strømvejsnumre
-D += [4, 44, 81, 112, 140, 175, 210, 250, 310, 346, 382, 410].map((x, i) => pin(x, 156, i + 1)).join('');
+D += KOL.map((x, i) => pin(x, 181, i + 1)).join('');
 D += `</svg>`;
 const DIAGRAM = D;
 
 // ---------- Rørkasse og bordplade: skitser med ca.-mål (cm, samme mål som 3D-modellen). Kun ydermål og hvad der skal være plads til;
 // opbygning og samlinger er tømrerens. Forfra og fra siden: z op (svg-y = 243 − z). Ovenfra: som planerne.
-const mh = (x1, x2, y, t, op = true) => `<path class="m" d="M${x1} ${y} H${x2} M${x1} ${y - 2} V${y + 2} M${x2} ${y - 2} V${y + 2}"/><text class="mt" x="${(x1 + x2) / 2}" y="${op ? y - 1.6 : y + 5.4}" text-anchor="middle">${t}</text>`;
-const mv = (y1, y2, x, t, venstre = true) => `<path class="m" d="M${x} ${y1} V${y2} M${x - 2} ${y1} H${x + 2} M${x - 2} ${y2} H${x + 2}"/><text class="mt" x="${venstre ? x - 1.8 : x + 1.8}" y="${(y1 + y2) / 2 + 1.8}" text-anchor="${venstre ? 'end' : 'start'}">${t}</text>`;
-const lbl = (x, y, t, a = 'middle') => `<text class="rf" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const lbl = (x, y, t, a = 'middle') => `<text class="rf" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;            // betegnelse for en del, der skal laves
+const lbs = (x, y, t, a = 'middle') => `<text class="mt" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;            // andre fags dele (baggrund)
+const lbh = (x, y, t) => `<text class="rf" x="${x}" y="${y}" text-anchor="middle" style="fill:#fff;stroke:none">${t}</text>`;   // på mørk flade
 let dNr = 0;
 const dsvg = (vb, indhold, k = 1) => { const c = 'd' + ++dNr; return `<svg class="plan detalje-svg ${c}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img">
-  <style>svg.${c} text{font-size:${6.5 * k}px}svg.${c} .rf{font-size:${7.5 * k}px}svg.${c} .mt{font-size:${6 * k}px}svg.${c} .m{stroke-width:${.4 * k}}.detalje-svg .ek{fill:none;stroke:${EKS};stroke-width:.4}.detalje-svg .ny{fill:#fff;stroke:${NY};stroke-width:.7}.detalje-svg .tr{fill:url(#trae);stroke:${NY};stroke-width:.7}.detalje-svg .sk{fill:none;stroke:${NY};stroke-width:.5;stroke-dasharray:2.2 1.2}.detalje-svg .vg{stroke:#333;stroke-width:1.1;fill:none}</style>${indhold}</svg>`; };
+  <style>svg.${c} text{font-size:${6.5 * k}px}svg.${c} .rf{font-size:${7.5 * k}px;paint-order:stroke;stroke:#fff;stroke-width:${2 * k}px;stroke-linejoin:round}svg.${c} .mt{font-size:${6 * k}px}svg.${c} .m{stroke-width:${.4 * k}}svg.${c} .mh{stroke-width:${.3 * k};stroke-dasharray:${1.6 * k} ${1.2 * k}}.detalje-svg .ek{fill:none;stroke:${EKS};stroke-width:.4}.detalje-svg .ny{fill:#fff;stroke:${NY};stroke-width:.7}.detalje-svg .tr{fill:url(#trae);stroke:${NY};stroke-width:.7}.detalje-svg .sk{fill:none;stroke:${NY};stroke-width:.5;stroke-dasharray:2.2 1.2}.detalje-svg .vg{stroke:#333;stroke-width:1.1;fill:none}</style>${indhold}</svg>`; };
 const Z = z => 243 - z;
-const FORFRA = dsvg('-34 -14 258 290', `
-  <path class="vg" d="M-6 243 H214"/><path d="M-6 ${Z(223)} H214" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
+const FORFRA = dsvg('-42 -2 286 276', `
+  <path class="vg" d="M-6 243 H206"/><path d="M-6 ${Z(223)} H206" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
   <rect class="tr" x="21" y="${Z(196)}" width="50" height="196"/>
   <rect class="ny" x="0" y="${Z(223)}" width="71" height="27"/><rect x="4" y="${Z(220)}" width="64" height="21" fill="#f3f1ec" stroke="${NY}" stroke-width="1.1"/>
   <rect class="ny" x="31" y="${Z(37)}" width="30" height="25"/>
-  <rect class="ek" x="75.4" y="${Z(41)}" width="38" height="41" rx="6"/><rect class="ek" x="83.8" y="${Z(77.5)}" width="21.2" height="14.5"/>
   <rect class="ny" x="71" y="${Z(83)}" width="47" height="83"/>
   <rect class="ny" x="118" y="${Z(44)}" width="19.4" height="2"/>
   <rect x="137.4" y="${Z(82)}" width="60" height="40" fill="#3a3a3a" stroke="${NY}" stroke-width=".7"/>
   <rect x="71" y="${Z(85)}" width="128.9" height="2" fill="#d9d6cf" stroke="${NY}" stroke-width=".6"/>
   <path class="ek" d="M141.4 ${Z(85)} L137.4 ${Z(95.3)} H197.4 L193.4 ${Z(85)}"/>
   <rect x="71" y="${Z(120)}" width="1.6" height="9" fill="#fff" stroke="${NY}" stroke-width=".5"/>
-  ${lbl(46, Z(150), 'a')}${lbl(46, Z(26), 'b')}${lbl(36, Z(210), 'd')}${lbl(-3, Z(210), 'c', 'end')}
-  ${lbl(94.5, Z(20), 'T7')}${lbl(94.4, Z(60), 'V9', 'middle').replace('class="rf"', 'class="mt"')}${lbl(127.7, Z(49), 'hylde').replace('class="rf"', 'class="mt"')}${lbl(167.4, Z(62), 'T9').replace('class="rf"', 'class="rf" style="fill:#fff"')}${lbl(167.4, Z(100), 'T8')}${lbl(75, Z(113), 'X5', 'start').replace('class="rf"', 'class="mt"')}
-  ${mh(0, 71, -6, 'ca. 71')}
-  ${mh(21, 71, 252, '50', false)}${mh(71, 118, 252, '47', false)}${mh(118, 137.4, 252, '19', false)}${mh(137.4, 197.4, 252, '60', false)}${mh(71, 199.9, 264, 'T8 ca. 129', false)}
-  ${mv(Z(223), Z(196), -14, '27')}${mv(Z(196), 243, -14, '196')}${mv(Z(37), Z(12), 25, '25')}${mv(Z(12), 243, -5, '12')}
-  ${mv(Z(85), 243, 214, '85', false)}${mv(Z(42), 243, 206, '42', false)}${mv(Z(223), 243, 224, '223', false)}
-  ${mh(31, 61, Z(37) - 3, '30')}`);
-const OVENFRA = dsvg('-24 -16 246 90', `
-  <path class="vg" d="M-4 28.8 L0 28.4 L21 26.5 L26 26 V0 H214"/>
+  ${kh(10, [[0, Z(223)], [71, Z(223)]])}
+  ${kv(-12, [[243, null], [Z(12), 31], [Z(37), 31]])}${kv(-22, [[243, null], [Z(196), 0], [Z(223), null]])}${kv(-32, [[243, -6], [Z(223), -6]])}
+  ${kv(222, [[243, null], [Z(42), 197.4]])}${kv(232, [[243, 206], [Z(85), 199.9]])}
+  ${kh(255, [[31, Z(12)], [61, Z(12)], [71, null], [118, 243], [137.4, Z(42)], [197.4, Z(42)]], { 1: '' })}${kh(265, [[21, 243], [71, 243], [199.9, Z(83)]])}
+  ${lbl(46, Z(150), 'a')}${lbl(46, Z(22), 'b')}${lbl(36, Z(207), 'd')}${lbl(-3, Z(207), 'c', 'end')}
+  ${lbl(94.5, Z(20), 'T7')}${lbs(94.4, Z(60), 'V9')}${lbl(127.7, Z(47.5), 'T10')}${lbh(167.4, Z(59.5), 'T9')}${lbl(104, Z(88.5), 'T8')}${lbs(167.4, Z(88), 'V1')}${lbs(75, Z(113), 'X5', 'start')}`);
+const OVENFRA = dsvg('-28 -20 262 96', `
+  <path class="vg" d="M-4 28.8 L0 28.4 L21 26.5 L26 26 V0 H206"/>
   <polygon class="tr" points="21,26.5 26,26 26,0 71,0 71,29.6 21,29.6"/>
   <polygon class="sk" points="0,28.4 21,26.5 21,29.6 71,29.6 71,43.5 0,43.5"/><path d="M4 43.5 H68" stroke="${NY}" stroke-width="1.6"/>
   <rect class="ny" x="71" y="0" width="47" height="29.6"/>
@@ -645,22 +680,23 @@ const OVENFRA = dsvg('-24 -16 246 90', `
   <rect class="sk" x="137.4" y="0" width="60" height="44"/>
   <path d="M71 0 L199.9 0 L199.9 50.5 A2.5 2.5 0 0 1 197.4 53 L141 53 C127 53 128 29.6 116 29.6 L71 29.6" fill="none" stroke="${NY}" stroke-width=".6"/>
   <path class="ek" d="M75.4 29.6 V70 M113.4 29.6 V70"/>
-  ${lbl(46, 18, 'a')}${lbl(36, 39.5, 'c')}${lbl(36, 50.5, 'd')}${lbl(94.5, 17, 'T7')}${lbl(167.4, 26, 'T9')}${lbl(160, 50, 'T8')}${lbl(127.7, 17, 'hylde').replace('class="rf"', 'class="mt"')}${lbl(94.4, 66, 'V9').replace('class="rf"', 'class="mt"')}
-  ${mv(0, 29.6, -12, '30')}${mv(29.6, 43.5, -12, '14')}${mv(0, 53, 205, '53', false)}${mv(0, 44, 192, '44', true)}
-  ${mh(0, 71, -6, '71')}${mh(71, 199.9, -6, '129')}`);
-const SIDE = dsvg('-34 -14 120 290', `
-  <path class="vg" d="M0 -4 V243 M-4 243 H80"/><path d="M-4 ${Z(223)} H80" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
+  ${kh(-10, [[0, 28.4], [71, 0], [199.9, 0]])}
+  ${kv(-14, [[0, 26], [29.6, 21], [43.5, 0]])}
+  ${kv(212, [[0, null], [44, 197.4]])}${kv(222, [[0, 206], [53, 197.4]])}
+  ${lbl(46, 18, 'a')}${lbl(36, 39.5, 'c')}${lbl(36, 51.5, 'd')}${lbl(94.5, 17, 'T7')}${lbl(127.7, 18, 'T10')}${lbl(167.4, 26, 'T9')}${lbl(160, 50.6, 'T8')}${lbs(94.4, 66, 'V9')}`);
+const SIDE = dsvg('-12 -2 100 276', `
+  <path class="vg" d="M0 ${Z(223)} V243 M-4 243 H70"/><path d="M-4 ${Z(223)} H70" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
   <rect class="tr" x="0" y="${Z(196)}" width="29.6" height="196"/>
   <rect class="ny" x="0" y="${Z(223)}" width="43.5" height="27"/><path d="M43.5 ${Z(220)} V${Z(199)}" stroke="${NY}" stroke-width="1.6"/>
   <circle cx="36.5" cy="${Z(208)}" r="5" fill="none" stroke="${VENT}" stroke-width=".7" stroke-dasharray="1.6 1"/>
   <rect x="0" y="${Z(85)}" width="53" height="2" fill="#d9d6cf" stroke="${NY}" stroke-width=".6"/>
   <rect x="0" y="${Z(82)}" width="44" height="40" fill="#3a3a3a" stroke="${NY}" stroke-width=".7"/>
-  ${lbl(15, Z(150), 'a')}${lbl(21, Z(195), 'c')}${lbl(47, Z(212), 'd', 'start')}${lbl(22, Z(64), 'T9').replace('class="rf"', 'class="rf" style="fill:#fff"')}${lbl(56, Z(88), 'T8', 'start')}
-  ${mh(0, 29.6, Z(223) - 6, '30')}${mh(29.6, 43.5, Z(223) - 6, '14')}${mh(0, 53, 252, '53', false)}${mh(0, 44, Z(29), '44')}
-  ${mv(Z(223), Z(196), -10, '27')}${mv(Z(85), 243, -10, '85')}${mv(Z(42), 243, -22, '42')}`);
+  ${kh(10, [[0, Z(223)], [29.6, Z(196)], [43.5, Z(223)]])}
+  ${kh(255, [[0, null], [44, Z(42)]])}${kh(265, [[0, 243], [53, Z(83)]])}
+  ${lbl(15, Z(150), 'a')}${lbl(15, Z(207), 'c')}${lbl(47, Z(207), 'd', 'start')}${lbh(22, Z(59.5), 'T9')}${lbl(56, Z(88), 'T8', 'start')}`);
 // Kassen foroven med fronten taget af: indholdet (z 198–226, forstørret)
 const Zk = z => 226 - z;
-const KASSE_INDE = dsvg('-38 -12 122 57', `
+const KASSE_INDE = dsvg('-38 -12 124 60', `
   <rect x="0" y="0" width="71" height="${Zk(196)}" fill="#faf8f3" stroke="${NY}" stroke-width=".7"/>
   <rect class="tr" x="21" y="${Zk(196)}" width="50" height="6"/><path d="M0 ${Zk(196)} V${Zk(191)}" class="vg"/>
   <path d="M-4 ${Zk(223)} H75" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
@@ -670,33 +706,32 @@ const KASSE_INDE = dsvg('-38 -12 122 57', `
   ${[[17, Zk(208)], [28.5, Zk(208)], [36, Zk(208) - 7.5, 1], [36, Zk(227.5), 1]].map(a => SAML(...a)).join('')}
   <rect x="4" y="${Zk(220)}" width="64" height="21" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="1.6 1"/>
   <text class="mt" x="-2" y="${Zk(208) - .6}" text-anchor="end">flange på væggen,</text><text class="mt" x="-2" y="${Zk(208) + 3}" text-anchor="end">spjæld inde i hullet</text><text class="mt" x="43" y="-4">Ø100 fra M1</text>
-  ${mh(0, 71, Zk(196) + 9, 'ca. 71', false)}${mv(Zk(223), Zk(196), 78, '27', false)}`, .55);
+  ${kh(Zk(196) + 13, [[0, Zk(191)], [71, Zk(196) + 6]], {}, .55)}${kv(79, [[Zk(223), 71], [Zk(196), 71]], {}, .55)}`, .55);
 const FOER_EFTER = `<h4>T1 ved vinduesnichen: før og efter</h4>
-  <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/loft_foer.jpg" alt="Før: pladekant stikker ned på tværs, hvor murværket stopper"><figcaption>Før: pladekanten stikker ned, hvor murværket stopper</figcaption></figure>
-    <figure style="flex:1 1 0"><img class="skud" src="billeder/loft_efter.jpg" alt="Efter: loftet går i ét ud i nichen"><figcaption>Efter: loftet i ét, uden kant</figcaption></figure></div>`;
-const DETALJE = FOER_EFTER + `<h4>Rørkasse og bordplade (T2, T7, T8, T9)</h4>
-  <p class="note">Skitser med ca.-mål. De viser, hvad der skal være plads til, og hvor tingene skal flugte. Opbygning, materialer og samlinger er op til tømreren, og mål tages på stedet.</p>
+  <div class="drow"><div style="flex:1 1 0; min-width:0">
+      <figure><img class="skud" src="billeder/loft_foer.jpg?v=3" alt="I dag i 3D: pladekanten stikker ned, hvor murværket stopper, og rørkassen ved faldstammen står åben"><figcaption>I dag, 3D-skitse efter fotos (ikke målfast)</figcaption></figure>
+      <figure style="margin-top:12px"><a href="billeder/bad/loft_niche.jpg" target="_blank"><img class="skud" style="aspect-ratio:4/3; object-fit:cover; object-position:50% 100%" src="billeder/bad/loft_niche.jpg" alt="Foto af loftet mod vinduesnichen i dag"></a><figcaption>I dag, foto</figcaption></figure></div>
+    <figure style="flex:1 1 0"><img class="skud" src="billeder/loft_efter.jpg?v=3" alt="Efter: skrå overgang op til nichens loft, og rørene er lukket inde i T2"><figcaption>Efter: skrå overgang op til nichens loft, rørene lukket inde i T2. Højdeforskellen er ikke målt.</figcaption></figure></div>`;
+const DETALJE = FOER_EFTER + `<h4>Rørkasse og bordplade (T2, T7, T8, T9, T10)</h4>
+  <p class="note">Skitser med ca.-mål i cm: de viser, hvad der skal være plads til, og hvor tingene skal flugte. Opbygning, materialer og samlinger er op til tømreren.</p>
   <div class="detalje">
-    <div class="drow"><figure style="flex:258 1 0">${FORFRA}<figcaption>Forfra, mod væggen med faldstammen</figcaption></figure>
-      <figure style="flex:120 1 0">${SIDE}<figcaption>Fra siden</figcaption></figure></div>
+    <div class="drow"><figure style="flex:286 1 0">${FORFRA}<figcaption>Forfra, mod væggen med faldstammen</figcaption></figure>
+      <figure style="flex:100 1 0">${SIDE}<figcaption>Fra siden</figcaption></figure></div>
     <div class="drow"><figure style="flex:273 1 0">${OVENFRA}<figcaption>Ovenfra. Stiplet: c foroven og T9 under T8</figcaption></figure>
       <figure style="flex:214 1 0">${KASSE_INDE}<figcaption>T2 c uden fronten d: kanal (rør og 90°-bøjninger) med spjæld inde i murhullet og flange på væggen</figcaption></figure></div>
   </div>
   <ul class="spec">
-    <li><b>T2 a</b> Lodret kasse om faldstammen, gulv til loft, ca. 50 × 30 cm. Front i flugt med T7. Stikkontakten X5 på siden over bordpladen.</li>
-    <li><b>T2 b</b> Lille dør forneden til afspærringen V7 og fordeleren, tegnet ca. 30 × 25 cm. VVS oplyser, om den skal være større.</li>
-    <li><b>T2 c</b> Kasse foroven fra vinduesnichens væg, ca. 71 cm bred, 27 cm høj og 14–18 cm foran T2, med luft under røret, så kassen går fri af flangen. Rummer kun kanal Ø100 fra hullet i muren (spjæld inde i hullet, flange på væggen) og dens isolering. Kanal og flange monteres først, og kassens dybde fastlægges efter dem.</li>
-    <li><b>T2 d</b> Front på c, der åbnes uden værktøj, så kanal og spjæld kan nås senere.</li>
-    <li><b>T7</b> Tegnet ca. 47 × 30 cm og ca. 83 cm høj under T8. Den foreslåede cisterne V10 er ca. 44 cm bred og 82 cm høj, så T7 bliver formentlig ca. 55 cm bred og et par centimeter højere; hylden bliver tilsvarende smallere. Fastlægges, når VVS har oplyst indbygningsmål og målt toilettets afløbshul. Lem til installationerne, størrelse og plads efter VVS og elektriker.</li>
-    <li><b>Hylde</b> mellem T7 og T9, ca. 19 cm, underside i flugt med T9, åben bagtil. Materiale og bæring foreslås af tømreren.</li>
+    <li><b>T2 a</b> Lodret kasse om faldstammen, gulv til loft, ca. 50 × 30 cm. Front i flugt med T7.</li>
+    <li><b>T2 b</b> Lille dør forneden til afspærringen V7 og fordeleren, tegnet ca. 30 × 25 cm.</li>
+    <li><b>T2 c</b> Kasse foroven fra vinduesnichens væg, ca. 71 cm bred, 27 cm høj og 14–18 cm foran T2. Rummer kanalen Ø100 fra hullet i muren med spjæld og flange.</li>
+    <li><b>T2 d</b> Front på c, der åbnes uden værktøj.</li>
+    <li><b>T7</b> Tegnet ca. 47 × 30 cm og ca. 83 cm høj under T8. Med den foreslåede cisterne V10 (ca. 44 × 82 cm) bliver den ca. 55 cm bred og et par centimeter højere, og T10 tilsvarende smallere. Lem til installationerne.</li>
+    <li><b>T10</b> Hylde mellem T7 og T9, ca. 19 cm bred, åben bagtil. Underside i flugt med T9.</li>
     <li><b>T8</b> Overflade ca. 85 cm over gulv, ca. 129 × 53 cm, blød bue ud til T9 ved toilettet. Skjult bæring.</li>
     <li><b>T9</b> Underskab 60 × 40 × 44 cm (bredde × højde × dybde), ca. 42 cm frit gulv under.</li>
     <li><b>Sokkel</b> under T2 og T7: vandtæt og uden træ, ca. 10–15 cm.</li>
-  </ul>
-  <div class="to-lister">
-    <div><b>Skal passe</b><ul class="spec"><li>Fronterne på T2 og T7 i flugt.</li><li>T8's højde og T7's bredde efter cisternen V10.</li><li>Frit gulv under T9 til gulvafløbet V11.</li><li>Adgang til V7 (b), til kanal og spjæld (d) og til installationerne i T7 uden at bryde noget op.</li><li>Mindst 3 cm mellem T8 og glasvæggen G1.</li></ul></div>
-    <div><b>Tømreren vælger</b><ul class="spec"><li>Skelet, plader, sokkel og samlinger.</li><li>Hvordan døren b, fronten d og lemmen i T7 hænger og lukkes.</li><li>Bæringen af T8 sammen med pladeleverandøren.</li><li>Endelige mål efter opmåling, og om noget kan løses enklere.</li></ul></div>
-  </div>`;
+    <li><b>Skal passe:</b> fronterne på T2 og T7 i flugt, frit gulv under T9 til gulvafløbet V11, og adgang til V7 (b), kanal og spjæld (d) og installationerne i T7 uden at bryde noget op.</li>
+  </ul>`;
 
 // ---------- El: DIN-kabinettet X2 uden for badet. Kun modulrækken som princip; kabinet, mål og indføringer er elektrikerens valg.
 // Sensor Add-on'en sidder op ad sin Pro-enhed (forsynes gennem add-on-stikket).
@@ -721,84 +756,128 @@ const KABLER_X2 = [
   ['Føler B1 i kanalen', '3-leder + skærm', 'B1: VCC, DATA, GND'],
 ];
 const EL_DIN = `<h4>X2: DIN-kabinet uden for badet</h4>
-  <p class="note">X2 sidder uden for badet, i tørt rum og i betjeningshøjde. To mulige pladser: på den anden side af væggen, hvor den faste forsyning kommer ind i badets hjørne, eller ved lysafbryderen ved døren. Pladsen afgøres med elektrikeren ved besigtigelsen. Elektrikeren vælger kabinet og materiel, dimensionerer og fører kablerne efter reglerne. Der sidder intet el-materiel i kassen T2 c.</p>
+  <p class="note">X2 sidder uden for badet, i tørt rum og i betjeningshøjde. To mulige pladser: på den anden side af væggen, hvor den faste forsyning kommer ind i badets hjørne, eller ved lysafbryderen ved døren. Der sidder intet el-materiel i kassen T2 c.</p>
   <div class="drow"><figure style="flex:1 1 0">${X2_RAEKKE}<figcaption>X2: modulerne i rækkefølge (princip). Kabinet på ca. 12 moduler, så der er plads i reserve</figcaption></figure></div>
-  <div class="to-lister">
-    <div><b>Kabelvej og montage</b><ul class="spec">
-      <li>Kablerne går fra X2 gennem væggen over loftshøjde (hul i betonvæggen) og videre over loftet. Hullet tætnes, da loftet skal være lufttæt mod hulrummet.</li>
-      <li>Over loftet er der ca. 20 cm. Spots, kanal og vandrør lægges ved siden af hinanden, og samlinger skal kunne nås gennem spothullerne.</li>
-      <li>Følerkablet til B1 føres for sig, ikke sammen med 230 V.</li>
-      <li>Modulerne kører på Wi-Fi: intet netværkskabel til X2. Dækningen prøves på den valgte plads.</li></ul></div>
-    <div><b>Hvem gør hvad</b><ul class="spec">
-      <li><b>Elektrikeren</b> leverer kabinet, Q1, Q2, klemmer og kabler, monterer og tilslutter alt i X2, også K1, K2 og B1, og trækker følerkablet.</li>
-      <li><b>Bygherre</b> leverer K1, K2, B1 og føleren, laver rørstykket med føler til kanalen og sætter modulerne op bagefter (Wi-Fi og Homey): grupper, dæmpekurve og boost på M1.</li>
-      <li>Det, bygherre leverer, er på bygherres risiko for funktion, mål og forsinkelse, og ligger klar før opstart.</li>
-      <li>Afleveres og afprøves: kort tryk på S1 tænder og slukker, langt tryk dæmper, M1 kører konstant, og Q2 afbryder douchesædet.</li></ul></div>
-  </div>
   <ul class="spec">
-    <li><b>Q1</b> Automatsikring 10 A, karakteristik B, 1P+N: lys, ventilator, spejle, K1 og K2. Bryder både L og N, så det kan gøres spændingsløst på stedet. Opfylder Shellys krav om højst 10 A B/C foran modulerne.</li>
-    <li><b>Q2</b> Automatsikring 1P+N kun til X3: douchesædet kan afbrydes for sig. Sædet og resten af badet deler stadig gruppens sikring i tavlen.</li>
+    <li>Kablerne går fra X2 gennem betonvæggen over loftshøjde og videre over loftet, hvor der er ca. 20 cm. Hullet tætnes: loftet skal være lufttæt mod hulrummet.</li>
+    <li>Modulerne kører på Wi-Fi: intet netværkskabel til X2.</li>
+    <li><b>Q1</b> Automatsikring 10 A, karakteristik B, 1P+N: lys, ventilator, spejle, K1 og K2. Shelly kræver højst 10 A B/C foran modulerne.</li>
+    <li><b>Q2</b> Automatsikring 1P+N kun til X3, så douchesædet kan afbrydes for sig.</li>
     <li><b>XL</b> Fordelingsklemmer for L efter Q1: til K1, K2 (L og I1), M1, E9, E10, X4 og S1. N og PE på kabinettets klemrækker.</li>
     <li><b>K2</b> Shelly Pro 2: L og N til forsyning, I1 fra XL, O1 til M1's SL-indgang (boost). I2/O2 i reserve. <b>B1</b> Sensor Add-on på K2's add-on-stik, med føler i kanalen.</li>
     <li><b>K1</b> Shelly Pro Dimmer 2PM, bagkant: L og N, O1 til E1–E4, O2 til E5–E8. S1 på SW1 og SW3 med lus imellem.</li>
     <li>Shellys klemmer tager 0,5–2,5 mm², følermodulets højst 0,5 mm².</li>
+    <li>Funktion ved aflevering: kort tryk på S1 tænder og slukker, langt tryk dæmper, M1 kører konstant, og Q2 afbryder douchesædet.</li>
   </ul>
   <div class="tabel"><table class="prod"><tr><th>Kabel til X2</th><th>Type (forslag)</th><th>Tilsluttes i X2</th></tr>
-    ${KABLER_X2.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('')}</table></div>
-  <div><b>Skal afklares</b><ul class="spec">
-    <li>Gruppen: sikring, tværsnit og hvad der ellers sidder på den. Badet bruger ca. 8 A, når douchesædet varmer (et beslægtet Duravit-sæde er opgivet til højst 1,65 kW), og en hårtørrer på X5 kommer oveni. Rækker gruppen ikke: hæv sikringen, hvis kablet tillader det, flyt andre udtag, eller træk en ny gruppe fra tavlen i etagen under.</li>
-    <li>Douchesædets vejledning: krav til kreds og sikring, og hvor tilslutningen sidder. Kræver fabrikanten egen gruppe fra tavlen, tager bygherre stilling.</li>
-    <li>Zoner: E3, E4 og M1 sidder i brusenichens loft i 223 cm, og spejlene E9 og E10 sidder tæt på bruseren. Elektrikeren måler afstandene på stedet og bekræfter, at materiellet må sidde, hvor det er tegnet. E10 er IP20 på udtræksarm: vælg en tættere model eller en anden plads, hvis zonen kræver det. Planen viser en bue 120 cm fra bruseren som hjælp.</li>
-    <li>X5: pladsen på siden af T2 og kravet til kapsling.</li>
-    <li>B1: føleren skal være kapslet og sidde i røret med forskruning. Shelly oplyser ingen største kabellængde til føleren, så længden fra X2 til kanalen prøves, før loftet lukkes. Batterifølere er reserven.</li>
-    <li>Dæmpning: Philips siger, at pæren 929004247902 kun kan dæmpes med særlige dæmpere. Den står på Philips' dæmperliste, men Shelly er ikke testet. Bygherre prøver K1 med 4 pærer på bordet, før der bestilles, og elektrikeren prøver i anlægget, før loftet lukkes.</li>
-    <li>Pæren i det lukkede spot (Astro Minima IP65): Philips opgiver højst 45 °C omkring pæren og nævner ikke lukkede armaturer.</li>
-    <li>Grupperne E1–E4 og E5–E8, og om S1 skal være et dobbelttryk (hver gruppe sin knap, uden lus).</li>
-    <li>Ventilatorens ledningsdiagram og SL-indgang kontrolleres ved levering.</li></ul></div>`;
-const EL_TAVLE = `<h4>Ny eltavle (GT)</h4>
-  <p class="note">Lejlighedens tavle udskiftes under alle omstændigheder. Den nye skal være ét lukket kabinet med låge, som ser pænt ud, og den skal sidde samme sted som i dag: forsyningskablerne kommer ind dér, så den kan ikke flyttes, og den skal ikke deles i hovedtavle og undertavle.</p>
-  <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/eltavle/tavle.jpg" alt="Den eksisterende tavle" loading="lazy"><figcaption>Den eksisterende tavle</figcaption></figure>
+    ${KABLER_X2.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('')}</table></div>`;
+const EL_TAVLE = `<p class="note">Lejlighedens tavle udskiftes under alle omstændigheder. Den nye skal være ét lukket kabinet med låge, som ser pænt ud, og den skal sidde samme sted som i dag.</p>
+  <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/eltavle/tavle.jpg" alt="Den eksisterende tavle"><figcaption>Den eksisterende tavle</figcaption></figure>
     <div style="flex:3 1 0; font-size:14px">
       <b>Opgaven</b><ul class="spec">
         <li><b>GT</b> Ny gruppetavle, som erstatter den eksisterende. De eksisterende grupper overføres.</li>
         <li>Fejlstrømsafbryder og plads i reserve til senere grupper.</li>
-        <li>Elektrikeren foreslår antal moduler, opdeling af grupper, fabrikat og kabinet.</li>
         <li>Grupperne mærkes, og der afleveres gruppeskema og måleskema.</li></ul>
       <b>Stedet i dag</b><ul class="spec">
-        <li>Tavlen sidder i lejlighedens nederste etage, neden for den interne trappe. Elmåleren sidder lige under den.</li>
+        <li>Tavlen sidder i lejlighedens nederste etage, neden for den interne trappe.</li>
         <li>Ældre LK-tavle med skruesikringer: to lysgrupper (mærket maks. 13 A), komfur på tre sikringer (maks. 16 A) og opvaskemaskine på automatsikring (maks. 10 A).</li>
         <li>Fejlstrømsafbryderen er mærket HFI-afbryder, 40 A. Der sidder en stikkontakt i tavlen.</li>
         <li>Lejligheden er to lejligheder slået sammen, i to plan.</li></ul>
     </div></div>
   <div class="to-lister">
-    <div><b>Skal afklares</b><ul class="spec">
-      <li>Pladsen: en elektriker, der har set tavlen, vurderede, at det kan blive svært at få plads til en moderne tavle, også når den gamle er helt væk. Elektrikeren måler pladsen op og foreslår et kabinet, der kan være der.</li>
-      <li>Hvad de to lysgrupper forsyner, og hvor meget de er belastet.</li>
-      <li>Hvad der kan blive af det eksisterende foran tavlen (stikledning, forsikring, måler).</li>
-      <li>Om X2 og douchesædet skal have egen gruppe i den nye tavle.</li></ul></div>
     <div><b>Tilbud</b><ul class="spec">
-      <li>Tavlen som egen post i prisen på el, med forslag til opbygning.</li>
-      <li>Hvor længe lejligheden er uden strøm.</li></ul></div>
+      <li>Tavlen som egen post i prisen på el, med forslag til opbygning.</li></ul></div>
+  </div>`;
+
+// ---------- Køkken (under badet) og øvrige vinduer: egne sektioner under VVS og Tømrer, egne poster i prisen
+const EGEN_POST = 'Kan udføres sammen med badeværelset eller for sig. Egen post i prisen.';
+const KOEKKEN_FOTOS = [['hjoerne', 'Hjørnet med faldstammen, set opad'], ['lysning', 'Rørene ned ad lysningen'], ['hulrum', 'Hulrummet bag den lave væg, set oppefra'],
+  ['faldstamme', 'Faldstammen forneden med renselem'], ['over_doer', 'Rørene over døren']];
+const KOEKKEN_T = `<p class="note">${EGEN_POST} Mål er vejledende.</p>
+  <div class="to-lister">
+    <div><b>Opgaven</b><ul class="spec">
+      <li><b>K1</b> Rørkasse om faldstammen (a, gulv til loft), rørene på lysningen (b, vinduesplade til loft) og rørene over døren (c, samme sted som den gamle kasse). Én plan front langs lysningen, fra vinduet til dørkarmen.</li>
+      <li><b>K2</b> Lem i den lave væg ind til ventilerne (K3), nede ved gulvet. Åbnes uden værktøj.</li>
+      <li><b>K6</b> Vinduesplade over hulrummet bag den lave væg.</li>
+      <li>Kassen og den lave væg spartles og males.</li></ul></div>
+    <div><b>Stedet i dag</b><ul class="spec">
+      <li>Faldstamme i støbejern, ca. Ø11 cm, plast forneden med renselem. Står frit ved dørkarmen.</li>
+      <li>To hvide vandrør (alupex) ned ad lysningen og ned bag den lave væg.</li>
+      <li><b>K3</b> Ventiler i hulrummet bag den lave væg.</li>
+      <li>To ældre rør ved vinduet, under loftet rundt om hjørnet. Det ene fortsætter hen over døren.</li>
+</ul></div>
+  </div>`;
+const KOEKKEN_V = `<p class="note">${EGEN_POST}</p>
+  <ul class="spec">
+    <li><b>K4</b> Køkkenarmaturet udskiftes med et armatur med sensor, forsynet fra 230 V. Tilsluttes udtaget K5 i køkkenskabet (El · Køkken).</li></ul>`;
+const VINDUER = `<p class="note">Badets vindue er med under Tømrer · Bad (T6). Her er de øvrige 8 vinduer. ${EGEN_POST}</p>
+  <div class="to-lister">
+    <div><b>Opgaven</b><ul class="spec">
+      <li><b>T6</b> Nye tætningslister i 8 vinduer à 4 fag, i alt 32 fag. Koblede rammer, udadgående.</li>
+      <li>Pris pr. vindue og samlet. Maling af vinduerne som særskilt tilvalg.</li></ul></div>
+    <div><b>Eventuelt: renovering af vinduerne</b><ul class="spec">
+      <li>Vi vil også gerne have tilbud på en egentlig renovering af alle lejlighedens 9 vinduer, badets med, som alternativ til kun nye tætningslister.</li>
+      <li>Udføres efter badeværelset og de øvrige opgaver.</li>
+      <li>Entreprenøren foreslår omfanget. Pris pr. vindue og samlet.</li></ul></div>
   </div>`;
 
 // ---------- Visning: én fane ad gangen på skærm, alle fag efter hinanden ved print
-const NAVN = { vvs: 'VVS', tomrer: 'Tømrer', el: 'El', glas: 'Glasvæg', fuger: 'Fuger' };
-const panel = fag => `<h3>${NAVN[fag]}</h3>` + tegning(PLANER[fag])
-  + (fag === 'el' ? `<h4>Strømvejsskema</h4>${DIAGRAM}` : '')
-  + `<h4>Specifikation</h4><ul class="spec">${SPEC[fag].map(x => `<li>${x}</li>`).join('')}</ul>`
+const NAVN = { intro: 'Introduktion', indkob: 'Indkøb', vvs: 'VVS', tomrer: 'Tømrer', el: 'El', glas: 'Glasvæg', fuger: 'Fuger' };
+const TITEL = fag => NAVN[fag] + (DELE[fag] ? ' · Bad' : '');          // fag med underfaner: selve badet hedder Bad
+const EKSTRA = { vvs: ['glas', 'fuger'] };                             // glasvæg og fuger hører under VVS · Bad
+const specUl = l => `<ul class="spec">${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const specHtml = l => Array.isArray(l[0]) ? l.map(([t, x]) => `<b>${t}</b>${specUl(x)}`).join('') : specUl(l);
+const ekstra = fag => (EKSTRA[fag] || []).map(f => `<h4>${NAVN[f]}</h4>${tegning(PLANER[f])}${specHtml(SPEC[f])}`).join('');
+const komp = fag => KOMP[fag].concat(...(EKSTRA[fag] || []).map(f => KOMP[f]));
+const STEDET = document.getElementById('stedet').innerHTML;
+const INTRO = `<h3>Introduktion</h3>` + document.getElementById('intro').innerHTML;   // forsiden: projektet i store træk og hvad tilbuddet skal indeholde            // badet i dag: tekst og fotos, vises under Bad-fanerne
+const krop = fag => (fag === 'el' ? `<h4>Strømvejsskema</h4>${DIAGRAM}` : '')
+  + `<h4>Specifikation</h4>${specHtml(SPEC[fag])}`
   + (fag === 'tomrer' ? DETALJE : '')
-  + (fag === 'el' ? EL_DIN + EL_TAVLE : '')
-  + `<h4>Komponentliste</h4>${tabel(KOMP[fag])}`;
+  + (fag === 'el' ? EL_DIN : '')
+  + ekstra(fag)
+  + `<h4>Komponentliste</h4>${tabel(komp(fag))}`;
+const panel = fag => `<h3>${TITEL(fag)}</h3>` + tegning(PLANER[fag]) + krop(fag);
 const knapper = [...document.querySelectorAll('.punkter button')];
-const indhold = fag => `<h3>${NAVN[fag]}</h3>`
-  + (fag === 'el' ? `<h4>Strømvejsskema</h4>${DIAGRAM}` : '')
-  + `<h4>Specifikation</h4><ul class="spec">${SPEC[fag].map(x => `<li>${x}</li>`).join('')}</ul>`
-  + (fag === 'tomrer' ? DETALJE : '')
-  + (fag === 'el' ? EL_DIN + EL_TAVLE : '')
-  + `<h4>Komponentliste</h4>${tabel(KOMP[fag])}`;
+// Underfaner: køkken, øvrige vinduer og ny eltavle ligger under det fag, der udfører dem
+const KOEKKEN_E = `<ul class="spec">
+    <li><b>K5</b> Udtag i køkkenskabet under vasken til strømforsyningen til køkkenarmaturet K4 (se VVS · Køkken).</li></ul>`;
+const FOTOGITTER = `<div class="fotos">${KOEKKEN_FOTOS.map(([n, t]) => `<figure><img src="billeder/koekken/${n}.jpg" alt="${t}"><figcaption>${t}</figcaption></figure>`).join('')}</div>`;
+const DELE = {
+  vvs: [{ id: 'koekken', titel: 'Køkken: armatur', html: KOEKKEN_V, komp: [
+    ['K4', 'Køkkenarmatur', 'Med sensor, forsynet fra 230 V', 'Grohe Start Hybrid', '1012432430', '1', 'Bygherre']] }],
+  tomrer: [{ id: 'koekken', titel: 'Køkken: rørkasse', html: KOEKKEN_T, foto: true, komp: [
+    ['K1', 'Rørkasse', 'a og b én plan front om rør på lysningen og faldstamme, c over døren', 'Tømrerens valg', '', '1', 'Tømrer'],
+    ['K2', 'Lem i gasbetonvæg', 'Til ventilerne, hævet 5–10 cm over gulvet, åbnes uden værktøj', 'Tømrerens valg', '', '1', 'Tømrer'],
+    ['K6', 'Vinduesplade', 'Ca. 120 × 52 cm, over hulrummet', 'Tømrerens valg', '', '1', 'Tømrer']] },
+  { id: 'vinduer', titel: 'Tætningslister i lejlighedens øvrige vinduer', html: VINDUER, komp: [
+    ['T6', 'Tætningslister, øvrige vinduer', '8 vinduer, 32 fag. Svejseliste til eksisterende rille', 'Primo 6307, grå', '6307-2003-49', 'ca. 98 m', 'Bygherre']] }],
+  el: [{ id: 'tavle', titel: 'Ny eltavle', html: EL_TAVLE, komp: [
+    ['GT', 'Gruppetavle', 'Ny tavle for hele lejligheden på den eksisterende plads, lukket kabinet med låge. Eksisterende grupper overføres, fejlstrømsafbryder, reserve', 'Elektrikeren foreslår', '', '1', 'Elektriker']] },
+  { id: 'koekken', titel: 'Køkken: udtag til armaturet', html: KOEKKEN_E, komp: [
+    ['K5', 'Udtag', 'I køkkenskabet under vasken, med jord, til armaturet K4', 'LK FUGA', '', '1', 'Elektriker']] }],
+};
+const del = (fag, id) => (DELE[fag] || []).find(d => d.id === id);
+const delHtml = (fag, d, foto) => `<h3>${NAVN[fag]} · ${d.titel}</h3>${d.html}${foto && d.foto ? FOTOGITTER : ''}<h4>Komponentliste</h4>${tabel(d.komp)}`;
+// ---------- Indkøb: hvem leverer hvad. Sidste felt i hver komponentlinje er variant A (Bygherre = bygherre leverer selv);
+// i variant B leverer entreprenøren alt. Montering er entreprenørens i begge.
+const indkobTabel = rows => `<div class="tabel"><table class="prod indkob"><tr><th>Ref.</th><th>Komponent</th><th>Fabrikat / model</th><th>Varenr.</th><th>Antal</th><th>Variant A</th><th>Variant B</th></tr>`
+  + rows.filter(r => r[3] !== 'Eksisterende').map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>`
+    + (r[6] === 'Bygherre' ? '<td class="bh">Bygherre</td>' : '<td>Entreprenør</td>') + '<td>Entreprenør</td></tr>').join('') + '</table></div>';
+const indkobDel = l => l.map(([t, r]) => `<b class="ik">${t}</b>${indkobTabel(r)}`).join('');
+const INDKOB = `<h3>Indkøb</h3>
+  <p class="note">Hvem der leverer hvad. Vi vil gerne have prisen i begge varianter. Montering er med i begge.</p>
+  <ul class="spec">
+    <li><b>Variant A</b> Bygherre leverer de dele, der står som Bygherre. Entreprenøren leverer resten.</li>
+    <li><b>Variant B</b> Entreprenøren leverer alt.</li>
+  </ul>
+  <h4>Badeværelset</h4>${indkobDel([['VVS', KOMP.vvs], ['Glasvæg', KOMP.glas], ['Fuger', KOMP.fuger], ['Tømrer', KOMP.tomrer], ['El', KOMP.el]])}
+  <h4>Uden for badet</h4>${indkobDel([['Køkken', ['vvs', 'tomrer', 'el'].flatMap(f => del(f, 'koekken').komp)], ['Øvrige vinduer', del('tomrer', 'vinduer').komp], ['Ny eltavle', del('el', 'tavle').komp]])}`;
+const UDEN_FAG = { intro: () => INTRO, indkob: () => INDKOB };                                // faner uden tegninger og fag
+const indhold = (fag, id) => UDEN_FAG[fag] ? UDEN_FAG[fag]() : id ? delHtml(fag, del(fag, id)) : `<h3>${TITEL(fag)}</h3>` + krop(fag) + `<h4>Badet i dag</h4>${STEDET}`;
 const ramme3d = document.querySelector('.tre-d-ramme');
-let valgt = 'vvs';
-const til3d = () => ramme3d.contentWindow?.postMessage({ fag: valgt }, '*');          // 3D fremhæver det valgte fag
+let valgt = 'intro', valgtDel = null;
+const til3d = () => ramme3d.contentWindow?.postMessage({ fag: valgtDel === 'koekken' && valgt === 'tomrer' ? 'koekken' : UDEN_FAG[valgt] ? 'intro' : valgt }, '*');          // 3D fremhæver det valgte fag
 addEventListener('message', e => { if (e.data?.klar3d) til3d(); });
 // PDF: browserens udskrift → Gem som PDF. 'tegning' = det valgte fags plan (og strømvejsskema) på liggende A4; 'alt' = hele oplægget
 function udskrivTegning(html) {
@@ -819,7 +898,7 @@ function pdf(hvad) {
 }
 addEventListener('message', e => {
   if (!e.data?.foto) return;
-  const titel = e.data.fokus && e.data.fokus !== 'alle' ? `3D: ${NAVN[e.data.fokus]}` : '3D: hele rummet';
+  const titel = e.data.fokus && e.data.fokus !== 'alle' ? `3D: ${NAVN[e.data.fokus] || 'Køkken'}` : '3D: hele rummet';
   udskrivTegning(`<h2>${titel}</h2><img src="${e.data.foto}" alt="${titel}">`);
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-pdf]'); if (b) pdf(b.dataset.pdf); });
@@ -847,21 +926,36 @@ function fuldSkaerm(el) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-fuld]'); if (b) fuldSkaerm(b.closest('.tre-d, #plan2d')); });
 document.addEventListener('fullscreenchange', opdaterFuld); document.addEventListener('webkitfullscreenchange', opdaterFuld);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.fuld-css')) { document.querySelector('.fuld-css').classList.remove('fuld-css'); opdaterFuld(); } });
-function vis(fag) {
-  valgt = fag;
-  document.getElementById('plan2d').innerHTML = '<div class="hjoerne"><button data-pdf="tegning">Gem PDF</button><button class="fuld" data-fuld></button></div>' + tegning(PLANER[fag]);
+// Siden bliver stående, når man skifter fane: main er altid høj nok til, at menuen kan blive hængende øverst, og er man rullet
+// længere ned, vises den nye fane fra toppen med menuen samme sted på skærmen.
+const bred = matchMedia('(min-width: 861px)');
+const stikY = () => Math.max(0, document.querySelector('.raekke').getBoundingClientRect().top + scrollY - 20);
+const laasHoejde = () => { document.querySelector('main').style.minHeight = bred.matches ? Math.ceil(innerHeight + stikY()) + 1 + 'px' : ''; };
+addEventListener('resize', laasHoejde); laasHoejde();
+function vis(fag, id) {
+  valgt = fag; valgtDel = id || null;
+  // tegningsfeltet: badets plan, køkkenets fotos ved siden af 3D, eller skjult (vinduer og eltavle har ingen tegning)
+  const hjoerne = id === 'koekken' && fag === 'tomrer';                                     // køkkenhjørnet i 3D og fotos: kun tømrerens fane
+  document.querySelector('.tegninger').style.display = UDEN_FAG[fag] || (id && !hjoerne) ? 'none' : '';
+  document.getElementById('plan2d').innerHTML = UDEN_FAG[fag] ? '' : id ? '<h3>Køkkenet i dag</h3>' + FOTOGITTER
+    : '<div class="hjoerne"><button data-pdf="tegning">Gem PDF</button><button class="fuld" data-fuld></button></div>' + tegning(PLANER[fag]);
+  document.getElementById('plan2d').style.paddingTop = id ? '14px' : '';
   opdaterFuld();
-  document.getElementById('tavle').innerHTML = indhold(fag);
+  document.getElementById('tavle').innerHTML = indhold(fag, id);
   til3d();
-  knapper.forEach(k => k.setAttribute('aria-selected', k.dataset.fag === fag));
+  requestAnimationFrame(() => ramme3d.contentWindow?.dispatchEvent(new Event('resize')));   // 3D-feltet kan have skiftet størrelse eller været skjult
+  knapper.forEach(k => k.setAttribute('aria-selected', k.dataset.fag === fag && (k.dataset.del || null) === valgtDel));
+  if (bred.matches) { const y = stikY(); if (scrollY > y) scrollTo(0, y); }
 }
-knapper.forEach(k => k.addEventListener('click', () => vis(k.dataset.fag)));
-vis('vvs');
-document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<section class="kort panel fag">${panel(f)}</section>`).join('');
+knapper.forEach(k => k.addEventListener('click', () => vis(k.dataset.fag, k.dataset.del)));
+vis('intro');
+document.getElementById('print').innerHTML = `<section class="kort panel">${INTRO}</section><section class="kort panel fag"><h3>Badet i dag</h3>${STEDET}</section>` + ['vvs', 'tomrer', 'el'].map(f => `<section class="kort panel fag">${panel(f)}</section>`
+  + (DELE[f] || []).map(d => `<section class="kort panel fag under">${delHtml(f, d, true)}</section>`).join('')).join('')
+  + `<section class="kort panel fag">${INDKOB}</section>`;
 </script>
 <script>
 (() => {
-  const V = 'b34f92f2b6';
+  const V = '29416de223';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
