@@ -155,7 +155,7 @@
         <li>Hængeloftet er vådrumsplade fra ca. 2013 med ca. 20 cm hulrum over. Der er skimmel over brusenichen i hjørnet mod skorstenen, formentlig overfladisk. Årsagen er ukendt; ovenboen har ført køkkeninstallationer over hulrummet.</li>
         <li>Der er ingen rør i væggene ved brusenichen. Bruseren får i dag vand i en slange fra vasken, og toilettet har afløb i gulvet.</li>
         <li>Vandet lukkes på ventiler, hvor det kommer ind i lejligheden. Varmen er fjernvarme: skal radiatoren af, lukkes opgangens streng centralt.</li>
-        <li>Elinstallationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under (lejligheden er i to plan) og er ældre: skruesikringer, to lysgrupper og fejlstrømsafbryder mærket HFI. Lyset tændes på en 230 V-afbryder uden for døren, og der sidder en lampe over vasken.</li>
+        <li>Elinstallationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under (lejligheden er i to plan) og er ældre: skruesikringer, to lysgrupper og fejlstrømsafbryder mærket HFI. Den udskiftes, se Ny eltavle under El. Lyset tændes på en 230 V-afbryder uden for døren, og der sidder en lampe over vasken.</li>
         <li>Under badet ligger lejlighedens eget køkken. Bag væggen med vask og toilet ligger trappeopgangen.</li>
         <li>På siden hedder nichen med bruseren brusenichen og nichen ved vinduet vinduesnichen.</li>
       </ul>
@@ -163,7 +163,7 @@
     <div class="kort">
       <h2>Tilbud</h2>
       <ul>
-        <li>Fast pris efter besigtigelse, opdelt på VVS, el, tømrer (med maling og montage af glasvæggen) og fuger.</li>
+        <li>Fast pris efter besigtigelse, opdelt på VVS, el, tømrer (med maling og montage af glasvæggen) og fuger. Den nye eltavle GT som egen post under el.</li>
         <li>Særskilte poster, som bygherre kan vælge at tage selv: nedrivning, bortskaffelse og levering af produkterne i komponentlisterne (kolonnen Leveres af er et forslag).</li>
         <li>To priser på gulvafløbet V11: renovering uden indgreb i gulvet, og udskiftning.</li>
         <li>Tilvalg: udskiftning af knækkede fliser, pris pr. flise (antal ved besigtigelsen).</li>
@@ -214,6 +214,7 @@
         <li>Gulvets fald fra brusenichen til V11 (vandprøve).</li>
         <li>Hvor toilettets afløbshul ligger, og cisternens mål: de afgør T7's bredde og dybde.</li>
         <li>Gruppens sikring, tværsnit og belastning, og pladsen til X2.</li>
+        <li>Pladsen til den nye eltavle GT.</li>
         <li>Afstande fra bruseren til spejle og stikkontakt.</li>
         <li>Væggenes lod og pladsen til glasvæggens profil.</li>
         <li>Om de gamle fuger er elastiske, og i hvilken stand.</li>
@@ -225,9 +226,8 @@
       <h2>Ikke med i dette oplæg</h2>
       <ul>
         <li><a href="koekken.html">Køkken: rørkasse og armatur</a></li>
-        <li><a href="eltavle.html">Ny eltavle</a></li>
         <li><a href="vinduer.html">Tætningslister i lejlighedens øvrige vinduer</a></li>
-        <li>De tre er særskilte opgaver med egne oplæg og egen pris.</li>
+        <li>De to er særskilte opgaver med egne oplæg og egen pris.</li>
       </ul>
     </div>
   </div>
@@ -451,7 +451,8 @@ const SPEC = {
     'Maling er med hos tømreren: T1, T2, T7, hylden, T5 og vinduet. Fugerne lægges efter malingen.'],
   el: [
     '<b>X2</b> DIN-kabinet uden for badet, i tørt rum og i betjeningshøjde, med Q1, Q2, K1, K2 og B1. Pladsen afgøres med elektrikeren ved besigtigelsen. Se X2 nedenfor.',
-    '<b>X1</b> Forsyning fra den eksisterende gruppe. Installationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under: ældre tavle med skruesikringer, to lysgrupper (maks. 13 A) og fejlstrømsafbryder mærket HFI, se <a href="eltavle.html">Ny eltavle</a>. Elektrikeren afgør, om badet kan udføres på den. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren. Elektrikeren måler gruppens sikring, tværsnit og øvrige belastning.',
+    '<b>GT</b> Ny gruppetavle for hele lejligheden, som erstatter den eksisterende. Se Ny eltavle nedenfor.',
+    '<b>X1</b> Forsyning fra gruppen i tavlen. Installationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under og udskiftes (GT). Om badet bliver på den eksisterende gruppe eller får sin egen i den nye tavle, afgøres med elektrikeren. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren. Elektrikeren måler gruppens sikring, tværsnit og øvrige belastning.',
     '<b>E1–E8</b> Spots, placering jf. plan. Dæmpes i to grupper via <b>K1</b> (bagkant), forslag: E1–E4 og E5–E8. Pærerne dæmpes kun med særlige dæmpere: se Skal afklares under X2.',
     '<b>S1</b> Nyt 230 V-tryk i den eksisterende dåse ved døren. I dag sidder der en almindelig 230 V-afbryder med et fast udtag under; udtaget bevares. S1 på K1\'s indgange SW1 og SW3 (lus imellem), da SW1 styrer udgang O1 og SW3 udgang O2. Med ét tryk tændes og dæmpes begge grupper sammen; hver gruppe for sig fra appen.',
     '<b>M1</b> Ventilator i loftet i brusenichen. Fast forsyning, konstant drift. Boost via <b>K2</b> på ventilatorens SL-indgang. Ventilatoren har egen fugtføler.',
@@ -462,7 +463,7 @@ const SPEC = {
     'Kabler fra X2 gennem væggen over loftshøjde og over loftet til E1–E8 (to grupper), M1, E9, E10, X3, X4, X5 og S1, og følerkabel til B1 i kanalen.',
     'Elektrikeren monterer og tilslutter alt i X2 og trækker alle kabler. Bygherre sætter modulerne op bagefter (Wi-Fi og Homey).',
     'Eksisterende lampe, vægventilator og gamle kabler i badet demonteres. Elektrikeren måler, om der skal laves udligningsforbindelser til radiator og rør, før kasserne lukkes.',
-    'Afleveres: slutkontrol med måleskema, gruppeskema, mærkning i tavlen af X2 og et skema over X2, som det er udført.'],
+    'Afleveres: slutkontrol med måleskema, gruppeskema for den nye tavle, mærkning i tavlen af X2 og et skema over X2, som det er udført.'],
   glas: [
     '<b>G1</b> Standard fast walk-in-væg ca. 50 × 200 cm i klart hærdet sikkerhedsglas, sort vægprofil, i åbningen til brusenichen ved bordpladen T8. Monteres af tømreren efter producentens vejledning, når T8 og T9 sidder.',
     'Ét lille gulvbeslag ved glassets frie ende, limet og ikke boret i gulvet. Ingen gulvprofil og ingen fuge under glasset: vandet skal kunne løbe forbi på begge sider af beslaget til gulvafløbet V11 under T9.',
@@ -503,7 +504,8 @@ const KOMP = {
     ['T9', 'Underskab', 'Væghængt, 60 × 40 × 44 cm (bredde × højde × dybde), 1 skuffe med udskæring til afløb, soft-close. Frontens finish (sort struktur) kontrolleres', 'Dansani Mido+ 60×44, sort', 'P40-1029', '1', 'Bygherre'],
     ['G1', 'Glasvæg', 'Monteres af tømreren, se Glasvæg', '', '', '1', 'Bygherre']],
   el: [
-    ['X1', 'Forsyning', 'Eksisterende gruppe med HPFI og jord (installation fra ca. 2013). Sikring, tværsnit og belastning måles', 'Eksisterende', '', '1', 'Elektriker'],
+    ['GT', 'Gruppetavle', 'Ny tavle for hele lejligheden på den eksisterende plads, lukket kabinet med låge. Eksisterende grupper overføres, fejlstrømsafbryder, reserve', 'Elektrikeren foreslår', '', '1', 'Elektriker'],
+    ['X1', 'Forsyning', 'Gruppe i tavlen GT med fejlstrømsafbryder og jord (installation i badet fra ca. 2013). Sikring, tværsnit og belastning måles', 'Eksisterende', '', '1', 'Elektriker'],
     ['X2', 'DIN-kabinet', 'Ca. 12 moduler, plast, klasse II, til tørt rum, uden for badet i betjeningshøjde', 'Elektrikerens valg', '', '1', 'Elektriker'],
     ['Q1', 'Automatsikring', '10 A, karakteristik B, 1P+N (bryder L og N): lys, ventilator, spejle, K1 og K2. Opfylder Shellys krav om højst 10 A B/C foran K1 og K2', 'Elektrikerens valg', '', '1', 'Elektriker'],
     ['Q2', 'Automatsikring', '10 A, karakteristik B, 1P+N: kun X3 til douchesædet, og sædets afbryder. Størrelse efter sædets vejledning og gruppens sikring', 'Elektrikerens valg', '', '1', 'Elektriker'],
@@ -706,7 +708,7 @@ const X2_RAEKKE = dsvg('-6 -8 252 72', `
   ${[6, 7, 8, 9, 10, 11].map(i => `<rect x="${8 + i * 19}" y="6" width="18" height="44" rx="1" fill="none" stroke="#999" stroke-width=".4" stroke-dasharray="2.5 1.8"/>`).join('')}
   <text class="mt" x="179" y="31" text-anchor="middle">reserve</text>`, 1.1);
 const KABLER_X2 = [
-  ['Forsyning fra den eksisterende gruppe (HPFI i tavlen)', 'Efter gruppen', 'Q1 og Q2 ind (L og N), PE'],
+  ['Forsyning fra gruppen i tavlen GT (fejlstrømsafbryder i tavlen)', 'Efter gruppen', 'Q1 og Q2 ind (L og N), PE'],
   ['E1–E4', '3G1,5', 'K1 O1, N, PE'],
   ['E5–E8', '3G1,5', 'K1 O2, N, PE'],
   ['M1', '5G1,5', 'XL (L), N, PE, K2 O1 (SL). Én leder i reserve'],
@@ -753,6 +755,31 @@ const EL_DIN = `<h4>X2: DIN-kabinet uden for badet</h4>
     <li>Pæren i det lukkede spot (Astro Minima IP65): Philips opgiver højst 45 °C omkring pæren og nævner ikke lukkede armaturer.</li>
     <li>Grupperne E1–E4 og E5–E8, og om S1 skal være et dobbelttryk (hver gruppe sin knap, uden lus).</li>
     <li>Ventilatorens ledningsdiagram og SL-indgang kontrolleres ved levering.</li></ul></div>`;
+const EL_TAVLE = `<h4>Ny eltavle (GT)</h4>
+  <p class="note">Lejlighedens tavle udskiftes under alle omstændigheder. Den nye skal være ét lukket kabinet med låge, som ser pænt ud, og den skal sidde samme sted som i dag: forsyningskablerne kommer ind dér, så den kan ikke flyttes, og den skal ikke deles i hovedtavle og undertavle.</p>
+  <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/eltavle/tavle.jpg" alt="Den eksisterende tavle" loading="lazy"><figcaption>Den eksisterende tavle</figcaption></figure>
+    <div style="flex:3 1 0; font-size:14px">
+      <b>Opgaven</b><ul class="spec">
+        <li><b>GT</b> Ny gruppetavle, som erstatter den eksisterende. De eksisterende grupper overføres.</li>
+        <li>Fejlstrømsafbryder og plads i reserve til senere grupper.</li>
+        <li>Elektrikeren foreslår antal moduler, opdeling af grupper, fabrikat og kabinet.</li>
+        <li>Grupperne mærkes, og der afleveres gruppeskema og måleskema.</li></ul>
+      <b>Stedet i dag</b><ul class="spec">
+        <li>Tavlen sidder i lejlighedens nederste etage, neden for den interne trappe. Elmåleren sidder lige under den.</li>
+        <li>Ældre LK-tavle med skruesikringer: to lysgrupper (mærket maks. 13 A), komfur på tre sikringer (maks. 16 A) og opvaskemaskine på automatsikring (maks. 10 A).</li>
+        <li>Fejlstrømsafbryderen er mærket HFI-afbryder, 40 A. Der sidder en stikkontakt i tavlen.</li>
+        <li>Lejligheden er to lejligheder slået sammen, i to plan.</li></ul>
+    </div></div>
+  <div class="to-lister">
+    <div><b>Skal afklares</b><ul class="spec">
+      <li>Pladsen: en elektriker, der har set tavlen, vurderede, at det kan blive svært at få plads til en moderne tavle, også når den gamle er helt væk. Elektrikeren måler pladsen op og foreslår et kabinet, der kan være der.</li>
+      <li>Hvad de to lysgrupper forsyner, og hvor meget de er belastet.</li>
+      <li>Hvad der kan blive af det eksisterende foran tavlen (stikledning, forsikring, måler).</li>
+      <li>Om X2 og douchesædet skal have egen gruppe i den nye tavle.</li></ul></div>
+    <div><b>Tilbud</b><ul class="spec">
+      <li>Tavlen som egen post i prisen på el, med forslag til opbygning.</li>
+      <li>Hvor længe lejligheden er uden strøm.</li></ul></div>
+  </div>`;
 
 // ---------- Visning: én fane ad gangen på skærm, alle fag efter hinanden ved print
 const NAVN = { vvs: 'VVS', tomrer: 'Tømrer', el: 'El', glas: 'Glasvæg', fuger: 'Fuger' };
@@ -760,14 +787,14 @@ const panel = fag => `<h3>${NAVN[fag]}</h3>` + tegning(PLANER[fag])
   + (fag === 'el' ? `<h4>Strømvejsskema</h4>${DIAGRAM}` : '')
   + `<h4>Specifikation</h4><ul class="spec">${SPEC[fag].map(x => `<li>${x}</li>`).join('')}</ul>`
   + (fag === 'tomrer' ? DETALJE : '')
-  + (fag === 'el' ? EL_DIN : '')
+  + (fag === 'el' ? EL_DIN + EL_TAVLE : '')
   + `<h4>Komponentliste</h4>${tabel(KOMP[fag])}`;
 const knapper = [...document.querySelectorAll('.punkter button')];
 const indhold = fag => `<h3>${NAVN[fag]}</h3>`
   + (fag === 'el' ? `<h4>Strømvejsskema</h4>${DIAGRAM}` : '')
   + `<h4>Specifikation</h4><ul class="spec">${SPEC[fag].map(x => `<li>${x}</li>`).join('')}</ul>`
   + (fag === 'tomrer' ? DETALJE : '')
-  + (fag === 'el' ? EL_DIN : '')
+  + (fag === 'el' ? EL_DIN + EL_TAVLE : '')
   + `<h4>Komponentliste</h4>${tabel(KOMP[fag])}`;
 const ramme3d = document.querySelector('.tre-d-ramme');
 let valgt = 'vvs';
@@ -834,7 +861,7 @@ document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<sectio
 </script>
 <script>
 (() => {
-  const V = '0f50ce15f1';
+  const V = 'b34f92f2b6';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
