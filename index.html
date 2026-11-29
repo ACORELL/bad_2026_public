@@ -64,7 +64,8 @@
   .detalje { margin: 0 0 14px; }
   .drow { display: flex; gap: 20px; align-items: flex-start; }
   .drow + .drow { margin-top: 16px; }
-  .detalje figure { margin: 0; min-width: 0; }
+  .detalje figure, .drow figure { margin: 0; min-width: 0; }
+  img.skud { display: block; width: 100%; height: auto; border-radius: 8px; }
   .detalje svg { display: block; width: 100%; height: auto; }
   .detalje figcaption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
   .to-lister { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; font-size: 14px; }
@@ -138,7 +139,7 @@
     </div>
     <div>
       <div class="tegninger">
-        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=c01850cd" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
+        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=a55b0e64" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
         <div class="kort panel plan2d" id="plan2d"></div>
       </div>
       <div class="kort tavle panel" role="tabpanel" id="tavle"></div>
@@ -347,6 +348,7 @@ const SPEC = {
   tomrer: [
     'Eksisterende hængeloft demonteres og bortskaffes. Svamp i hulrummet over nichen afrenses og behandles. Tørt før lukning.',
     '<b>T1</b> Nyt hængeloft i hele rummet, vådrumsegnet, 223 cm over gulv, lufttæt mod hulrummet. Udskæringer til E1–E8 (Ø76 mm) og M1.',
+    'T1 går i ét ud i vinduesnichen under murværket. I dag har nichen sin egen loftplade i samme højde, og enden af en plade stikker ned på tværs, hvor murværket stopper. Den kant skal væk, så loftet er én flade uden synlig overgang. Se før og efter nedenfor.',
     '<b>T2</b> Rørkasse ved faldstammen, gulv til loft: lodret kasse (a), lille dør forneden til V7 (b), kasse foroven om kanalen fra M1 og X2 (c) og aftagelig front på den (d). Males færdig. Se Rørkasse og bordplade nedenfor. <b>T3</b> som T2 a og b i køkkenet.',
     '<b>T5</b> Dør med karm og gerigter, luftspalte forneden. Tømreren foreslår.',
     '<b>T7</b> Kasse langs væggen fra T2 til forbi toilettet, i ét med T2 og med fronten i flugt. Rummer V10 og rør til V1 og V9. Overflade som T2. Hylde mellem T7 og T9, underside i flugt med T9, front i flugt med T2, åben bagtil.',
@@ -547,7 +549,10 @@ const KASSE_INDE = dsvg('-24 -12 108 52', `
   <rect x="4" y="${Zk(220)}" width="64" height="16" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="1.6 1"/>
   <text class="mt" x="-2" y="${Zk(208) - .6}" text-anchor="end">hul i muren</text><text class="mt" x="-2" y="${Zk(208) + 3}" text-anchor="end">med spjæld</text><text class="mt" x="38.5" y="-4">Ø100 fra M1</text>
   ${mh(0, 71, Zk(201) + 9, 'ca. 71', false)}${mv(Zk(223), Zk(201), 78, '22', false)}`, .55);
-const DETALJE = `<h4>Rørkasse og bordplade (T2, T7, T8, T9)</h4>
+const FOER_EFTER = `<h4>T1 ved vinduesnichen: før og efter</h4>
+  <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/loft_foer.jpg" alt="Før: pladekant stikker ned på tværs, hvor murværket stopper"><figcaption>Før: pladekanten stikker ned, hvor murværket stopper</figcaption></figure>
+    <figure style="flex:1 1 0"><img class="skud" src="billeder/loft_efter.jpg" alt="Efter: loftet går i ét ud i nichen"><figcaption>Efter: loftet i ét, uden kant</figcaption></figure></div>`;
+const DETALJE = FOER_EFTER + `<h4>Rørkasse og bordplade (T2, T7, T8, T9)</h4>
   <p class="note">Skitser med ca.-mål. De viser, hvad der skal være plads til, og hvor tingene skal flugte. Opbygning, materialer og samlinger er op til tømreren, og mål tages på stedet.</p>
   <div class="detalje">
     <div class="drow"><figure style="flex:258 1 0">${FORFRA}<figcaption>Forfra, mod væggen med faldstammen</figcaption></figure>
@@ -647,7 +652,7 @@ document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<sectio
 </script>
 <script>
 (() => {
-  const V = '930c9c78ba';
+  const V = 'a7f2281f5f';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
