@@ -139,7 +139,7 @@
     </div>
     <div>
       <div class="tegninger">
-        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=821338eb" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
+        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=2879e9a8" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
         <div class="kort panel plan2d" id="plan2d"></div>
       </div>
       <div class="kort tavle panel" role="tabpanel" id="tavle"></div>
@@ -497,8 +497,8 @@ const dsvg = (vb, indhold, k = 1) => { const c = 'd' + ++dNr; return `<svg class
 const Z = z => 243 - z;
 const FORFRA = dsvg('-34 -14 258 290', `
   <path class="vg" d="M-6 243 H214"/><path d="M-6 ${Z(223)} H214" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
-  <rect class="tr" x="21" y="${Z(201)}" width="50" height="201"/>
-  <rect class="ny" x="0" y="${Z(223)}" width="71" height="22"/><rect x="4" y="${Z(220)}" width="64" height="16" fill="#f3f1ec" stroke="${NY}" stroke-width="1.1"/>
+  <rect class="tr" x="21" y="${Z(196)}" width="50" height="196"/>
+  <rect class="ny" x="0" y="${Z(223)}" width="71" height="27"/><rect x="4" y="${Z(220)}" width="64" height="21" fill="#f3f1ec" stroke="${NY}" stroke-width="1.1"/>
   <rect class="ny" x="31" y="${Z(37)}" width="30" height="25"/>
   <rect class="ek" x="75.4" y="${Z(41)}" width="38" height="41" rx="6"/><rect class="ek" x="83.8" y="${Z(77.5)}" width="21.2" height="14.5"/>
   <rect class="ny" x="71" y="${Z(83)}" width="47" height="83"/>
@@ -510,7 +510,7 @@ const FORFRA = dsvg('-34 -14 258 290', `
   ${lbl(94.5, Z(20), 'T7')}${lbl(94.4, Z(60), 'V9', 'middle').replace('class="rf"', 'class="mt"')}${lbl(127, Z(48), 'hylde').replace('class="rf"', 'class="mt"')}${lbl(166.9, Z(62), 'T9').replace('class="rf"', 'class="rf" style="fill:#fff"')}${lbl(166.9, Z(100), 'T8')}
   ${mh(0, 71, -6, 'ca. 71')}
   ${mh(21, 71, 252, '50', false)}${mh(71, 118, 252, '47', false)}${mh(118, 136.4, 252, '18', false)}${mh(136.4, 197.4, 252, '61', false)}${mh(71, 199.9, 264, 'T8 ca. 129', false)}
-  ${mv(Z(223), Z(201), -14, '22')}${mv(Z(201), 243, -14, '201')}${mv(Z(37), Z(12), 25, '25')}${mv(Z(12), 243, -5, '12')}
+  ${mv(Z(223), Z(196), -14, '27')}${mv(Z(196), 243, -14, '196')}${mv(Z(37), Z(12), 25, '25')}${mv(Z(12), 243, -5, '12')}
   ${mv(Z(85), 243, 214, '85', false)}${mv(Z(41), 243, 206, '41', false)}${mv(Z(223), 243, 224, '223', false)}
   ${mh(31, 61, Z(37) - 3, '30')}`);
 const OVENFRA = dsvg('-24 -16 246 90', `
@@ -527,28 +527,28 @@ const OVENFRA = dsvg('-24 -16 246 90', `
   ${mh(0, 71, -6, '71')}${mh(71, 199.9, -6, '129')}`);
 const SIDE = dsvg('-34 -14 120 290', `
   <path class="vg" d="M0 -4 V243 M-4 243 H80"/><path d="M-4 ${Z(223)} H80" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
-  <rect class="tr" x="0" y="${Z(201)}" width="29.6" height="201"/>
-  <rect class="ny" x="0" y="${Z(223)}" width="43.5" height="22"/><path d="M43.5 ${Z(220)} V${Z(204)}" stroke="${NY}" stroke-width="1.6"/>
+  <rect class="tr" x="0" y="${Z(196)}" width="29.6" height="196"/>
+  <rect class="ny" x="0" y="${Z(223)}" width="43.5" height="27"/><path d="M43.5 ${Z(220)} V${Z(199)}" stroke="${NY}" stroke-width="1.6"/>
   <circle cx="36.5" cy="${Z(208)}" r="5" fill="none" stroke="${VENT}" stroke-width=".7" stroke-dasharray="1.6 1"/><rect class="sk" x="31.5" y="${Z(216)}" width="8" height="12" style="stroke:${EKS}"/>
   <rect x="0" y="${Z(85)}" width="53" height="2" fill="#d9d6cf" stroke="${NY}" stroke-width=".6"/>
   <rect x="0" y="${Z(82)}" width="45.5" height="41" fill="#3a3a3a" stroke="${NY}" stroke-width=".7"/>
   ${lbl(15, Z(150), 'a')}${lbl(21, Z(195), 'c')}${lbl(47, Z(212), 'd', 'start')}${lbl(22, Z(64), 'T9').replace('class="rf"', 'class="rf" style="fill:#fff"')}${lbl(56, Z(88), 'T8', 'start')}
   ${mh(0, 29.6, Z(223) - 6, '30')}${mh(29.6, 43.5, Z(223) - 6, '14')}${mh(0, 53, 252, '53', false)}${mh(0, 45.5, Z(28), '45')}
-  ${mv(Z(223), Z(201), -10, '22')}${mv(Z(85), 243, -10, '85')}${mv(Z(41), 243, -22, '41')}`);
+  ${mv(Z(223), Z(196), -10, '27')}${mv(Z(85), 243, -10, '85')}${mv(Z(41), 243, -22, '41')}`);
 // Kassen foroven med fronten taget af: indholdet (z 198–226, forstørret)
 const Zk = z => 226 - z;
-const KASSE_INDE = dsvg('-38 -12 122 52', `
-  <rect x="0" y="0" width="71" height="${Zk(201)}" fill="#faf8f3" stroke="${NY}" stroke-width=".7"/>
-  <rect class="tr" x="21" y="${Zk(201)}" width="50" height="6"/><path d="M0 ${Zk(201)} V${Zk(196)}" class="vg"/>
+const KASSE_INDE = dsvg('-38 -12 122 57', `
+  <rect x="0" y="0" width="71" height="${Zk(196)}" fill="#faf8f3" stroke="${NY}" stroke-width=".7"/>
+  <rect class="tr" x="21" y="${Zk(196)}" width="50" height="6"/><path d="M0 ${Zk(196)} V${Zk(191)}" class="vg"/>
   <path d="M-4 ${Zk(223)} H75" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
   <circle cx="9.5" cy="${Zk(208)}" r="8.5" fill="#c9cbce" stroke="#5a5d62" stroke-width=".4"/>
   <path d="M36 -10 V${Zk(208) - 7.5} Q36 ${Zk(208)} 28.5 ${Zk(208)} H9.5" fill="none" stroke="${VENT}" stroke-width="10.6" stroke-linecap="round"/>
   <path d="M36 -10 V${Zk(208) - 7.5} Q36 ${Zk(208)} 28.5 ${Zk(208)} H9.5" fill="none" stroke="#e9e6df" stroke-width="10" stroke-linecap="round"/><circle cx="9.5" cy="${Zk(208)}" r="3.6" fill="none" stroke="#5a5d62" stroke-width=".5" stroke-dasharray="1 .7"/>
   ${[[17, Zk(208)], [28.5, Zk(208)], [36, Zk(208) - 7.5, 1], [36, Zk(227.5), 1]].map(a => SAML(...a)).join('')}
   <rect x="50" y="${Zk(216)}" width="12" height="12" fill="#3a3a3a"/><text x="56" y="${Zk(209.5)}" text-anchor="middle" style="font-size:3.6px;fill:#fff;font-weight:700">X2</text>
-  <rect x="4" y="${Zk(220)}" width="64" height="16" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="1.6 1"/>
+  <rect x="4" y="${Zk(220)}" width="64" height="21" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="1.6 1"/>
   <text class="mt" x="-2" y="${Zk(208) - .6}" text-anchor="end">flange på væggen,</text><text class="mt" x="-2" y="${Zk(208) + 3}" text-anchor="end">spjæld inde i hullet</text><text class="mt" x="38.5" y="-4">Ø100 fra M1</text>
-  ${mh(0, 71, Zk(201) + 9, 'ca. 71', false)}${mv(Zk(223), Zk(201), 78, '22', false)}`, .55);
+  ${mh(0, 71, Zk(196) + 9, 'ca. 71', false)}${mv(Zk(223), Zk(196), 78, '27', false)}`, .55);
 const FOER_EFTER = `<h4>T1 ved vinduesnichen: før og efter</h4>
   <div class="drow"><figure style="flex:1 1 0"><img class="skud" src="billeder/loft_foer.jpg" alt="Før: pladekant stikker ned på tværs, hvor murværket stopper"><figcaption>Før: pladekanten stikker ned, hvor murværket stopper</figcaption></figure>
     <figure style="flex:1 1 0"><img class="skud" src="billeder/loft_efter.jpg" alt="Efter: loftet går i ét ud i nichen"><figcaption>Efter: loftet i ét, uden kant</figcaption></figure></div>`;
@@ -558,12 +558,12 @@ const DETALJE = FOER_EFTER + `<h4>Rørkasse og bordplade (T2, T7, T8, T9)</h4>
     <div class="drow"><figure style="flex:258 1 0">${FORFRA}<figcaption>Forfra, mod væggen med faldstammen</figcaption></figure>
       <figure style="flex:120 1 0">${SIDE}<figcaption>Fra siden</figcaption></figure></div>
     <div class="drow"><figure style="flex:273 1 0">${OVENFRA}<figcaption>Ovenfra. Stiplet: c foroven og T9 under T8</figcaption></figure>
-      <figure style="flex:235 1 0">${KASSE_INDE}<figcaption>T2 c uden fronten d: kanal (rør og 90°-bøjninger) med spjæld og X2 (K1, K2)</figcaption></figure></div>
+      <figure style="flex:214 1 0">${KASSE_INDE}<figcaption>T2 c uden fronten d: kanal (rør og 90°-bøjninger) med spjæld og X2 (K1, K2)</figcaption></figure></div>
   </div>
   <ul class="spec">
     <li><b>T2 a</b> Lodret kasse om faldstammen, gulv til loft, ca. 50 × 30 cm. Front i flugt med T7.</li>
     <li><b>T2 b</b> Lille dør forneden, ca. 30 × 25 cm, til afspærringen V7.</li>
-    <li><b>T2 c</b> Kasse foroven fra nichens væg, ca. 71 cm bred, 22 cm høj og 14 cm foran T2. Rummer kanal Ø100 fra hullet i muren (spjæld inde i hullet, flange på væggen) og samledåsen X2 med K1 og K2.</li>
+    <li><b>T2 c</b> Kasse foroven fra nichens væg, ca. 71 cm bred, 27 cm høj og 14 cm foran T2, med luft under røret, så kassen går fri af flangen. Rummer kanal Ø100 fra hullet i muren (spjæld inde i hullet, flange på væggen) og samledåsen X2 med K1 og K2.</li>
     <li><b>T2 d</b> Aftagelig front på c, så kanal, spjæld og X2 kan nås senere.</li>
     <li><b>T7</b> Ca. 47 × 30 cm og ca. 83 cm høj under T8. Rummer cisternen V10 (82 cm) med trykplade i fronten og rør til V1 og V9.</li>
     <li><b>Hylde</b> mellem T7 og T9, ca. 18 cm, underside i flugt med T9, åben bagtil.</li>
@@ -652,7 +652,7 @@ document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<sectio
 </script>
 <script>
 (() => {
-  const V = '79f7e3e35a';
+  const V = '22f6cd2a58';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
