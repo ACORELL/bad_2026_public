@@ -28,7 +28,7 @@
 </script>
 </head>
 <body>
-<div id="panel"><button id="visalt" aria-pressed="false" hidden>Vis alt</button><button id="vaegge" aria-pressed="false">Skjul vægge</button></div>
+<div id="panel"><button id="visalt" aria-pressed="false" hidden>Vis alt</button><button id="vaegge" aria-pressed="false">Skjul vægge</button><button id="numre" aria-pressed="false">Skjul numre</button></div>
 <div id="info"></div>
 <div id="hint">Træk: drej · Højreklik: flyt · Scroll: zoom · Klik: navn</div>
 
@@ -149,6 +149,39 @@ function materialer(root) {
 }
 
 const dele = {};
+// Referencenumre (T1, V5, E10 …) som mærker i scenen: taget fra delenes navne, ét mærke pr. nummer midt på delene.
+// Tegnes i WebGL (ikke HTML), så de kommer med på PDF-billederne; samme størrelse uanset zoom, synlige gennem vægge.
+const maerkeGruppe = new THREE.Group();
+const MAERKE_UDEN = new Set(['Spjaeld', 'T2_doer', 'Bruser_KV', 'Bruser_VV']);   // trækker midtpunktet skævt (spjæld i ydervæggen, rør over loftet)
+function maerkeTekstur(t, farve) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), f = 44, font = `600 ${f}px Inter, Arial, sans-serif`;
+  x.font = font;
+  const w = Math.ceil(x.measureText(t).width) + 36, h = f + 22;
+  c.width = w; c.height = h; x.font = font;
+  x.fillStyle = farve; x.beginPath(); x.roundRect(2, 2, w - 4, h - 4, h / 2 - 2); x.fill();
+  x.strokeStyle = '#fff'; x.lineWidth = 4; x.stroke();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h / 2 + 2);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  return [tx, w / h];
+}
+function maerker() {
+  const kasser = {}, lagFor = {};
+  for (const [del, meshes] of Object.entries(dele)) {
+    const m = /^([A-Z]\d+(?:–[A-Z]\d+)?)\s·/.exec(DATA.navne[del] || '');
+    if (!m || MAERKE_UDEN.has(del) || (DATA.materiale?.[del] && DATA.materiale[del] !== 'sten')) continue;
+    meshes.forEach(o => (kasser[m[1]] ||= new THREE.Box3()).expandByObject(o));
+    lagFor[m[1]] ||= DATA.lag?.[del] || 'rum';
+  }
+  for (const [kode, b] of Object.entries(kasser)) {
+    const [tx, a] = maerkeTekstur(kode, kode[0] === 'T' ? '#2f7d54' : '#3d3d3d');
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, depthWrite: false, sizeAttenuation: false, transparent: true }));
+    s.scale.set(.042 * a, .042, 1);
+    b.getCenter(s.position);
+    s.renderOrder = 999; s.userData.lag = lagFor[kode];
+    maerkeGruppe.add(s);
+  }
+  scene.add(maerkeGruppe);
+}
 const bin = Uint8Array.from(atob(DATA.glb), c => c.charCodeAt(0));
 new GLTFLoader().parse(bin.buffer, '', gltf => {
   gltf.scene.traverse(o => {
@@ -168,6 +201,7 @@ new GLTFLoader().parse(bin.buffer, '', gltf => {
   });
   scene.add(gltf.scene);
   materialer(gltf.scene);
+  maerker();
   const alt = DATA.alternativ && location.hash === '#alternativ';   // link fra fanen Alternativ
   visning(alt ? 'vaeg' : 'rum'); vaelgVariant(alt ? 'alt' : 'nu');
   if (ventende) fokus(ventende);
@@ -213,7 +247,14 @@ function visning(k, flyt = true) {                        // flyt = false: kun g
     m.material.opacity = op; m.material.transparent = op < 1; m.material.depthWrite = op >= 1; m.material.needsUpdate = true;
     if (m.userData.kant) m.userData.kant.material.opacity = .6 * Math.max(op, .35);
   }
+  for (const s of maerkeGruppe.children) s.visible = fokusFag === 'alle' || s.userData.lag === fokusFag;   // kun fanens fags numre; "Vis alt" viser alle
 }
+// "Skjul numre": mærkerne kan slås fra
+let skjulNumre = false;
+document.getElementById('numre').onclick = () => {
+  skjulNumre = !skjulNumre; maerkeGruppe.visible = !skjulNumre;
+  const k = document.getElementById('numre'); k.classList.toggle('on', skjulNumre); k.setAttribute('aria-pressed', skjulNumre);
+};
 // Fremhævning pr. fag: siden sender {fag} ved fanevalg; 'alle' viser alt
 const FAGNAVN = { vvs: 'VVS', tomrer: 'Tømrer', el: 'El', glas: 'Glasvæg', fuger: 'Fuger' };
 const KAMERA = { vvs: 'vaeg', tomrer: 'rum', el: 'loft', glas: 'glas', fuger: 'vaeg' };
