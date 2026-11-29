@@ -138,7 +138,7 @@
     </div>
     <div>
       <div class="tegninger">
-        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=eca1b0e1" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
+        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=c01850cd" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
         <div class="kort panel plan2d" id="plan2d"></div>
       </div>
       <div class="kort tavle panel" role="tabpanel" id="tavle"></div>
@@ -233,8 +233,10 @@ const KABLER = `<path class="kb" d="M38 159 H27.4 V72 H60 V41 M60 72 V150 H200 V
 
 // Kanal Ø100 over loftet fra M1 i nichen til det eksisterende hul: to stiplede linjer i kanalens bredde (ISO 128, over snitplanet)
 const VENT = '#9c978d';
+const SAML = (x, y, lodret) => `<path d="${lodret ? `M${x - 5.8} ${y} H${x + 5.8}` : `M${x} ${y - 5.8} V${y + 5.8}`}" stroke="${VENT}" stroke-width=".8"/>`;
 const KANAL = `<path d="M262 63 H36 V36.5 H9.5 V27.6" fill="none" stroke="${VENT}" stroke-width="10.6" stroke-linejoin="miter"/>`
   + `<path d="M262 63 H36 V36.5 H9.5 V27.6" fill="none" stroke="#e9e6df" stroke-width="10" stroke-linejoin="miter"/>`
+  + [[254.5, 63], [43.5, 63], [36, 55.5, 1], [36, 44, 1], [28.5, 36.5], [17, 36.5], [9.5, 29, 1]].map(a => SAML(...a)).join('')   // samlinger mellem rør og bøjninger
   + `<path d="M5.5 29.4 L13.5 31.4" stroke="${VENT}" stroke-width="1"/><circle cx="5.5" cy="29.4" r=".9" fill="${VENT}"/>`;   // ventilation (andet fag) som baggrund   // tilbageslagsspjæld ved hullet
 const PLANER = {
   vvs: { tegn: `
@@ -299,6 +301,7 @@ const PLANER = {
       [`<g transform="translate(5 -2) scale(.75)"><use href="#s-vaeg"/></g>`, 'spejl med lys'],
       [`<path d="M0 0 H10" class="kb"/>`, 'kabel over loft'],
       [`<path d="M0 0 H10" stroke="${VENT}" stroke-width="5.6"/><path d="M0 0 H10" stroke="#e9e6df" stroke-width="5"/>`, 'ventilation Ø100 (baggrund)'],
+      [`<path d="M0 0 H10" stroke="${VENT}" stroke-width="5.6"/><path d="M0 0 H10" stroke="#e9e6df" stroke-width="5"/><path d="M5 -2.8 V2.8" stroke="${VENT}" stroke-width=".8"/>`, 'samling rør / 90°-bøjning'],
       [`<path d="M2 -2 L8 2" stroke="${VENT}" stroke-width="1"/><circle cx="2" cy="-2" r=".9" fill="${VENT}"/>`, 'tilbageslagsspjæld'],
     ] },
   glas: { tegn: `
@@ -404,7 +407,7 @@ const KOMP = {
     ['E1–E8', 'Spots', 'Indbygningsspot IP65, klasse II, hul Ø76 mm, dybde 110 mm', 'Astro Minima Round, mat sort', '1249017', '8', 'Bygherre'],
     ['E1–E8', 'Lyskilder', 'LED GU10 3,7 W 927, 2 i reserve', 'Philips MASTER LEDspot Value', 'EAN 8719514308114', '10', 'Bygherre'],
     ['M1', 'Ventilator', 'Loft- eller vægmonteret, IPX4, klasse II. Konstant drift 15 l/s (dip-switch), konstant flow til ca. 40 Pa, fugtstyring 60–90 % RF, overstyring via 230 V-indgang (K2), 4–7 W. Ledningsdiagram kontrolleres ved levering', 'Thermex Ecoair Design m/hygrostat (Soler & Palau Ecoair Design Ecowatt H)', '200.34.3133.2', '1', 'Bygherre'],
-    ['M1', 'Kanal', 'Ø100, ca. 3 m over loftet, til eksisterende hul i ydervæggen', 'Entreprenørens valg', '', '1', 'Entreprenør'],
+    ['M1', 'Kanal', 'Ø100, ca. 3 m rør og 5 bøjninger 90° med nipler, over loftet og i T2 c, til eksisterende hul i ydervæggen', 'Entreprenørens valg', '', '1', 'Entreprenør'],
     ['M1', 'Tilbageslagsspjæld', 'Ø100, stål, lige ved hullet i ydervæggen, tilgængeligt bag fronten T2 d. Tryktab ca. 27 Pa ved 15 l/s: samlet tryktab kontrolleres mod M1', 'Lindab DOSU 100', '505845', '1', 'Entreprenør'],
     ['X3', 'Udtag', 'Stikkontakt 2-pol + jord, 1 modul, hvid, med afdækning og ramme, i T7. Gruppe og RCD efter douchesædets krav', 'LK FUGA', '501D0011 (kontrolleres)', '1', 'Elektriker'],
     ['E9', 'Spejl med lys', '60 × 80 × 3,1 cm, rammeløst med afrundede hjørner, IP44, 30 W LED, touch-dæmpning, fast 230 V. Beskyttelsesklasse afklares', 'Dansani Mido+ Glow', '94660', '1', 'Bygherre'],
@@ -538,6 +541,7 @@ const KASSE_INDE = dsvg('-24 -12 108 52', `
   <path d="M-4 ${Zk(223)} H75" stroke="${NY}" stroke-width=".6" stroke-dasharray="4 1.2 .8 1.2"/>
   <path d="M36 -10 V${Zk(208) - 7.5} Q36 ${Zk(208)} 28.5 ${Zk(208)} H9.5" fill="none" stroke="${VENT}" stroke-width="10.6"/>
   <path d="M36 -10 V${Zk(208) - 7.5} Q36 ${Zk(208)} 28.5 ${Zk(208)} H9.5" fill="none" stroke="#e9e6df" stroke-width="10"/>
+  ${[[17, Zk(208)], [28.5, Zk(208)], [36, Zk(208) - 7.5, 1], [36, Zk(227.5), 1]].map(a => SAML(...a)).join('')}
   <circle cx="9.5" cy="${Zk(208)}" r="5.8" fill="#5a5d62"/><circle cx="9.5" cy="${Zk(208)}" r="3.6" fill="#9a9da2"/>
   <rect x="50" y="${Zk(216)}" width="12" height="12" fill="#3a3a3a"/><text x="56" y="${Zk(209.5)}" text-anchor="middle" style="font-size:3.6px;fill:#fff;font-weight:700">X2</text>
   <rect x="4" y="${Zk(220)}" width="64" height="16" fill="none" stroke="${NY}" stroke-width=".5" stroke-dasharray="1.6 1"/>
@@ -549,7 +553,7 @@ const DETALJE = `<h4>Rørkasse og bordplade (T2, T7, T8, T9)</h4>
     <div class="drow"><figure style="flex:258 1 0">${FORFRA}<figcaption>Forfra, mod væggen med faldstammen</figcaption></figure>
       <figure style="flex:120 1 0">${SIDE}<figcaption>Fra siden</figcaption></figure></div>
     <div class="drow"><figure style="flex:273 1 0">${OVENFRA}<figcaption>Ovenfra. Stiplet: c foroven og T9 under T8</figcaption></figure>
-      <figure style="flex:208 1 0">${KASSE_INDE}<figcaption>T2 c uden fronten d: kanal med spjæld og X2 (K1, K2)</figcaption></figure></div>
+      <figure style="flex:208 1 0">${KASSE_INDE}<figcaption>T2 c uden fronten d: kanal (rør og 90°-bøjninger) med spjæld og X2 (K1, K2)</figcaption></figure></div>
   </div>
   <ul class="spec">
     <li><b>T2 a</b> Lodret kasse om faldstammen, gulv til loft, ca. 50 × 30 cm. Front i flugt med T7.</li>
@@ -643,7 +647,7 @@ document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<sectio
 </script>
 <script>
 (() => {
-  const V = '4ea9147a3a';
+  const V = '930c9c78ba';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
