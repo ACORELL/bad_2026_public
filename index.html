@@ -139,7 +139,7 @@
     </div>
     <div>
       <div class="tegninger">
-        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=3d426295" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
+        <div class="kort tre-d"><div class="hjoerne"><button data-pdf="3d">Gem PDF</button><button class="fuld" data-fuld></button></div><iframe class="tre-d-ramme" src="udsugning-3d.html?v=6c6701ac" title="3D-model af badeværelset: drej, zoom og klik på delene"></iframe></div>
         <div class="kort panel plan2d" id="plan2d"></div>
       </div>
       <div class="kort tavle panel" role="tabpanel" id="tavle"></div>
@@ -150,12 +150,12 @@
     <div class="kort">
       <h2>Stedet i dag</h2>
       <ul>
-        <li>Ejendom fra ca. 1930–50. Badet blev støbt i beton i starten af 1990'erne: gulv og vægge i ét. Fliserne er 15 × 15 cm. Der er ingen reservefliser.</li>
+        <li>Ejendom fra ca. 1930–50. Badet blev støbt i beton i starten af 1990'erne: gulv og vægge i ét. Fliserne er 15 × 15 cm og 5 mm tykke, med fuger på ca. 5 mm. Der er ingen reservefliser.</li>
         <li>Vi ved ikke, om der er vandtætning bag fliserne. Fuger og skruehuller regnes derfor ikke som vandtætning.</li>
         <li>Hængeloftet er vådrumsplade fra ca. 2013 med ca. 20 cm hulrum over. Der er skimmel over brusenichen i hjørnet mod skorstenen, formentlig overfladisk. Årsagen er ukendt; ovenboen har ført køkkeninstallationer over hulrummet.</li>
         <li>Der er ingen rør i væggene ved brusenichen. Bruseren får i dag vand i en slange fra vasken, og toilettet har afløb i gulvet.</li>
         <li>Vandet lukkes på ventiler, hvor det kommer ind i lejligheden. Varmen er fjernvarme: skal radiatoren af, lukkes opgangens streng centralt.</li>
-        <li>Elinstallationen er fra ca. 2013 med HPFI og jord. Tavlen sidder i etagen under (lejligheden er i to plan). Lyset tændes på en 230 V-afbryder uden for døren, og der sidder en lampe over vasken.</li>
+        <li>Elinstallationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under (lejligheden er i to plan) og er ældre: skruesikringer, to lysgrupper og fejlstrømsafbryder mærket HFI. Lyset tændes på en 230 V-afbryder uden for døren, og der sidder en lampe over vasken.</li>
         <li>Under badet ligger lejlighedens eget køkken. Bag væggen med vask og toilet ligger trappeopgangen.</li>
         <li>På siden hedder nichen med bruseren brusenichen og nichen ved vinduet vinduesnichen.</li>
       </ul>
@@ -451,7 +451,7 @@ const SPEC = {
     'Maling er med hos tømreren: T1, T2, T7, hylden, T5 og vinduet. Fugerne lægges efter malingen.'],
   el: [
     '<b>X2</b> DIN-kabinet uden for badet, i tørt rum og i betjeningshøjde, med Q1, Q2, K1, K2 og B1. Pladsen afgøres med elektrikeren ved besigtigelsen. Se X2 nedenfor.',
-    '<b>X1</b> Forsyning fra den eksisterende gruppe. Installationen er fra ca. 2013 med HPFI og jord, og tavlen sidder i etagen under. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren. Elektrikeren måler gruppens sikring, tværsnit og øvrige belastning.',
+    '<b>X1</b> Forsyning fra den eksisterende gruppe. Installationen i badet er fra ca. 2013 med jord. Tavlen sidder i etagen under: ældre tavle med skruesikringer, to lysgrupper (maks. 13 A) og fejlstrømsafbryder mærket HFI, se <a href="eltavle.html">Ny eltavle</a>. Elektrikeren afgør, om badet kan udføres på den. Der er fast 230 V i badets hjørne ved døren og et fast udtag under lysafbryderen uden for døren. Elektrikeren måler gruppens sikring, tværsnit og øvrige belastning.',
     '<b>E1–E8</b> Spots, placering jf. plan. Dæmpes i to grupper via <b>K1</b> (bagkant), forslag: E1–E4 og E5–E8. Pærerne dæmpes kun med særlige dæmpere: se Skal afklares under X2.',
     '<b>S1</b> Nyt 230 V-tryk i den eksisterende dåse ved døren. I dag sidder der en almindelig 230 V-afbryder med et fast udtag under; udtaget bevares. S1 på K1\'s indgange SW1 og SW3 (lus imellem), da SW1 styrer udgang O1 og SW3 udgang O2. Med ét tryk tændes og dæmpes begge grupper sammen; hver gruppe for sig fra appen.',
     '<b>M1</b> Ventilator i loftet i brusenichen. Fast forsyning, konstant drift. Boost via <b>K2</b> på ventilatorens SL-indgang. Ventilatoren har egen fugtføler.',
@@ -834,7 +834,7 @@ document.getElementById('print').innerHTML = Object.keys(NAVN).map(f => `<sectio
 </script>
 <script>
 (() => {
-  const V = '791b501a8d';
+  const V = '0f50ce15f1';
   async function tjek() {
     try {
       const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
